@@ -717,34 +717,39 @@
     const brandName = b.name || "后端知识库";
 
     let html = '<div class="home">' +
-      '<section class="home-hero">' +
-        '<span class="home-eyebrow">离线知识库 · 随时打开学习</span>' +
-        '<h1 class="home-title">' + esc(brandName) + "</h1>" +
-        '<p class="home-sub">' + esc(b.description || "项目介绍、面试题库、算法与 AI 专栏、JavaGuide 精读与通用技术知识，可检索、可续学。") + "</p>" +
-        '<form class="home-search" id="homeSearchForm">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-          '<input id="homeSearchInput" type="search" placeholder="搜索文档、面试题、关键词…" autocomplete="off" aria-label="搜索">' +
-          '<button class="btn primary" type="submit">搜索</button>' +
-        "</form>" +
-        '<div class="home-chips">' +
-          ["SQL 优化", "JVM 内存模型", "Agent RAG", "K8s 容器", "分布式事务", "简历"].map((t) =>
-            '<button type="button" data-chip="' + esc(t) + '">' + esc(t) + "</button>").join("") +
+      '<section class="home-hero home-hero-split">' +
+        '<div class="home-copy">' +
+          '<span class="home-eyebrow">离线知识库 · 随时打开学习</span>' +
+          '<h1 class="home-title">' + esc(brandName) + "</h1>" +
+          '<p class="home-sub">' + esc(b.description || "项目介绍、面试题库、算法与 AI 专栏、JavaGuide 精读与通用技术知识，可检索、可续学。") + "</p>" +
+          '<form class="home-search" id="homeSearchForm">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+            '<input id="homeSearchInput" type="search" placeholder="搜索文档、面试题、关键词…" autocomplete="off" aria-label="搜索">' +
+            '<button class="btn primary" type="submit">搜索</button>' +
+          "</form>" +
+          '<div class="home-chips">' +
+            ["SQL 优化", "JVM 内存模型", "Agent RAG", "K8s 容器", "分布式事务", "简历"].map((t) =>
+              '<button type="button" data-chip="' + esc(t) + '">' + esc(t) + "</button>").join("") +
+          "</div>" +
+          '<div class="home-actions">' +
+            '<button class="btn" type="button" data-open-map>全书导图</button>' +
+            '<a class="btn ghost" href="private.html" title="登录后阅读私有专栏">私有阅读</a>' +
+            '<a class="btn ghost" href="#/papers" title="牛客企业真题公开元数据索引">真题索引</a>' +
+            '<a class="btn ghost" href="#/exam" title="在线考试：真题题库或文章生成">在线考试</a>' +
+            '<button class="btn ghost" type="button" data-open-export>批量导出</button>' +
+          "</div>" +
         "</div>" +
-        '<div class="home-actions">' +
-          '<button class="btn" type="button" data-open-map>全书导图</button>' +
-          '<a class="btn ghost" href="private.html" title="登录后阅读私有专栏">私有阅读</a>' +
-          '<a class="btn ghost" href="#/papers" title="牛客企业真题公开元数据索引">真题索引</a>' +
-          '<a class="btn ghost" href="#/exam" title="在线考试：真题题库或文章生成">在线考试</a>' +
-          '<button class="btn ghost" type="button" data-open-export>批量导出</button>' +
-        "</div>" +
-      "</section>" +
-      '<div class="home-stats">' +
-        '<div class="home-stat"><b>' + s.stats.docCount + "</b><span>篇文档</span></div>" +
-        '<div class="home-stat"><b>' + Math.round(s.stats.chars / 1000) + "k</b><span>总字数</span></div>" +
-        '<div class="home-stat"><b>' + s.stats.mermaid + "</b><span>流程 / 架构图</span></div>" +
-        '<div class="home-stat"><b>' + s.projects.length + "</b><span>个项目</span></div>" +
-      "</div>";
-
+        '<aside class="home-panel" aria-label="知识库概览">' +
+          '<div class="home-panel-head"><span>KNOWLEDGE BASE</span><i>概览</i></div>' +
+          '<div class="home-stats">' +
+            '<div class="home-stat"><b>' + s.stats.docCount + "</b><span>篇文档</span></div>" +
+            '<div class="home-stat"><b>' + Math.round(s.stats.chars / 1000) + "k</b><span>总字数</span></div>" +
+            '<div class="home-stat"><b>' + s.stats.mermaid + "</b><span>流程 / 架构图</span></div>" +
+            '<div class="home-stat"><b>' + s.projects.length + "</b><span>个项目</span></div>" +
+          "</div>" +
+          '<div class="home-panel-note"><span class="pulse"></span>持续更新 · 支持离线阅读</div>' +
+        "</aside>" +
+      "</section>";
     if (recent.length) {
       const last = recent[0];
       const pct = Math.round(progressOf(last.slug) * 100);
