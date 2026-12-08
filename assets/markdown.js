@@ -10,6 +10,19 @@
   const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 
+  // kb:html 块内允许原样输出，但仍做基础净化：脚本、内嵌页面、事件属性和 javascript: 一律去掉。
+  // 样式只允许写在块内并用 .kb-html-block 作用域前缀，避免污染整站。
+  function sanitizeHtml(html) {
+    return String(html)
+      .replace(/<script\b[\s\S]*?<\/script\s*>/gi, "")
+      .replace(/<iframe\b[\s\S]*?<\/iframe\s*>/gi, "")
+      .replace(/<object\b[\s\S]*?<\/object\s*>/gi, "")
+      .replace(/<embed\b[^>]*>/gi, "")
+      .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi, '$1="#"')
+      .replace(/@import[^;]+;/gi, "");
+  }
+
   const KEYWORDS = {
     java: new Set(("abstract assert boolean break byte case catch char class const continue default do double else enum " +
       "extends final finally float for goto if implements import instanceof int interface long native new package private " +
@@ -29,8 +42,10 @@
       return "\u0000C" + (codes.length - 1) + "\u0000";
     });
     // 2) 图片（先于链接，否则 ![alt](url) 会被链接规则截胡）
+    s = s.replace(/!\[([^\]]*)\]\(<([^>]+)>\)/g, (_, alt, src) =>
+      `<img class="inline-img" src="${escapeHtml(src)}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer">`);
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) =>
-      `<img class="inline-img" src="${src}" alt="${alt}" loading="lazy">`);
+      `<img class="inline-img" src="${src}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer">`);
     // 3) 加粗
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     // 4) 链接
@@ -72,7 +87,9 @@
     return { href: raw, external: false, local: true };
   }
 
-  // ---------- 代码高亮（极简） ----------
+  // 注释先抽成占位符，最后再还原：高亮阶段会大量插入 <span>，
+  // 一旦把注释留在文本里，关键字替换会把注释里凑巧写出的 `class="tok-cmt"`
+  // 再包一层，产出 <span <span class="tok-kw">class</span>="tok-cmt"> 这种拆坏的标签。
   function highlight(escaped, lang) {
     if (lang === "json") {
       return escaped
@@ -82,16 +99,24 @@
         .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
     }
     if (lang === "java" || lang === "bash" || lang === "js" || lang === "javascript") {
+      const parts = [];
+      const hold = (s) => "\u0000" + (parts.push(s) - 1) + "\u0000";
       let out = escaped;
-      // 字符串
-      out = out.replace(/(&quot;[^&]*?&quot;)/g, '<span class="tok-str">$1</span>');
-      // 注释（在已包裹的 span 之外，用简化规则）
-      out = out.replace(/(^|[\s;{}()])(\/\/[^<\n]*)/g, '$1<span class="tok-cmt">$2</span>');
-      // 关键字
+
+      // 1) 注释（// 到行尾、# 到行尾，bash 常用后置注释）
+      out = out.replace(/(^|[\s;{}()])(\/\/[^\n]*)/g, (_, pre, cm) => pre + hold('<span class="tok-cmt">' + cm + "</span>"));
+      if (lang === "bash") {
+        out = out.replace(/(^|\s)(#[^\n]*)/g, (_, pre, cm) => pre + hold('<span class="tok-cmt">' + cm + "</span>"));
+      }
+      // 2) 字符串（允许串内出现 &amp; 这类转义实体）
+      out = out.replace(/(&quot;(?:(?!&quot;).)*?&quot;|&#39;(?:(?!&#39;).)*?&#39;)/g,
+        (m) => hold('<span class="tok-str">' + m + "</span>"));
+      // 3) 关键字（此时注释与字符串都已抽走，不会误伤）
       const kw = KEYWORDS[lang === "bash" ? "bash" : "java"];
       out = out.replace(/\b([A-Za-z_$][\w$]*)\b/g, (m, w) =>
         kw.has(w) ? '<span class="tok-kw">' + w + "</span>" : m);
-      return out;
+      // 4) 还原
+      return out.replace(/\u0000(\d+)\u0000/g, (_, i) => parts[+i]);
     }
     return escaped;
   }
@@ -231,6 +256,70 @@
     while (i < lines.length) {
       const line = lines[i];
 
+      // 分栏标记（由所见即所得编辑器导出）
+      const colStart = line.match(/^<!--\s*kb:columns:(\d)\s*-->\s*$/);
+      if (colStart) {
+        const count = Math.min(3, Math.max(2, Number(colStart[1]) || 2));
+        let j = i + 1;
+        const segs = [[]];
+        while (j < lines.length && !/^<!--\s*\/kb:columns\s*-->\s*$/.test(lines[j])) {
+          if (/^<!--\s*kb:column\s*-->\s*$/.test(lines[j])) segs.push([]);
+          else segs[segs.length - 1].push(lines[j]);
+          j += 1;
+        }
+        const inner = segs.slice(0, count).map((seg) => {
+          const r = render(seg.join("\n"), { noSrc: true, base: 0 });
+          const off = mermaidBlocks.length;
+          if (r.mermaid && r.mermaid.length) {
+            r.html = r.html.replace(/data-idx="(\d+)"/g, (m, d) => 'data-idx="' + (off + Number(d)) + '"');
+            mermaidBlocks.push(...r.mermaid);
+          }
+          if (r.headings) headings.push(...r.headings);
+          return '<div class="kb-column">' + r.html + "</div>";
+        }).join("");
+        out.push('<div class="kb-columns" data-count="' + count + '">' + inner + "</div>");
+        i = j + 1;
+        continue;
+      }
+
+      // 块 id 标记：保留在输出里，最后注入到下个块元素的 data-block-id
+      if (/^<!--\s*kb:id:[\w-]+\s*-->\s*$/.test(line)) {
+        out.push(line);
+        i += 1;
+        continue;
+      }
+
+      // 提示块标记（编辑器导出）
+      const callStart = line.match(/^<!--\s*kb:callout:(\w+)\s*-->\s*$/);
+      if (callStart) {
+        const tone = ["tip", "info", "warning", "danger"].indexOf(callStart[1]) >= 0 ? callStart[1] : "tip";
+        let j = i + 1;
+        const buf = [];
+        while (j < lines.length && !/^<!--\s*\/kb:callout\s*-->\s*$/.test(lines[j])) buf.push(lines[j++]);
+        const r = render(buf.join("\n"), Object.assign({}, opts, { noSrc: true }));
+        const off = mermaidBlocks.length;
+        if (r.mermaid && r.mermaid.length) {
+          r.html = r.html.replace(/data-idx="(\d+)"/g, (m, d) => 'data-idx="' + (off + Number(d)) + '"');
+          mermaidBlocks.push(...r.mermaid);
+        }
+        if (r.headings) headings.push(...r.headings);
+        out.push('<div class="kb-callout" data-tone="' + tone + '">' + r.html + "</div>");
+        i = j + 1;
+        continue;
+      }
+
+      // 原生 HTML 块（受控）：用来自定义排版卡片、速查表等富内容
+      const htmlStart = /^<!--\s*kb:html\s*-->\s*$/.test(line);
+      if (htmlStart) {
+        let j = i + 1;
+        const buf = [];
+        while (j < lines.length && !/^<!--\s*\/kb:html\s*-->\s*$/.test(lines[j])) buf.push(lines[j++]);
+        out.push('<div class="kb-html-block"' + srcOf(i, Math.min(j, lines.length - 1)) + ">" +
+          sanitizeHtml(buf.join("\n")) + "</div>");
+        i = j + 1;
+        continue;
+      }
+
       if (/^```/.test(line)) {
         const lang = line.slice(3).trim().toLowerCase();
         const fenceFrom = i;
@@ -239,6 +328,15 @@
         while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
         const fenceTo = Math.min(i, lines.length - 1);
         i++;
+        if (lang === "exam-code") {
+          let title = "编程题";
+          try { title = JSON.parse(buf.join(String.fromCharCode(10))).title || title; } catch (e) { /* 忽略 */ }
+          out.push(`<div class="exam-code-card"${srcOf(fenceFrom, fenceTo)}>` +
+            `<span class="exam-code-badge">编程题</span>` +
+            `<b>${escapeHtml(title)}</b>` +
+            `<span class="exam-code-hint">在「在线考试」中作答</span></div>`);
+          continue;
+        }
         if (lang === "mermaid") {
           mermaidBlocks.push(buf.join("\n"));
           out.push(`<div class="mmd" data-idx="${mermaidBlocks.length - 1}"${srcOf(fenceFrom, fenceTo)}>` +
@@ -249,11 +347,20 @@
         continue;
       }
 
-      // 独占一行的图片 → figure
+      // 独占一行的图片 → figure（支持 <url> 形式）
+      const imgAngle = line.match(/^!\[([^\]]*)\]\(<([^>]+)>\)\s*$/);
+      if (imgAngle) {
+        out.push(`<figure class="img"${srcOf(i, i)}>` +
+          `<img src="${escapeHtml(imgAngle[2])}" alt="${escapeHtml(imgAngle[1])}" loading="lazy" referrerpolicy="no-referrer">` +
+          (imgAngle[1] ? `<figcaption>${inline(imgAngle[1], opts)}</figcaption>` : "") +
+          `</figure>`);
+        i++;
+        continue;
+      }
       const img = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/);
       if (img) {
         out.push(`<figure class="img"${srcOf(i, i)}>` +
-          `<img src="${escapeHtml(img[2])}" alt="${escapeHtml(img[1])}" loading="lazy">` +
+          `<img src="${escapeHtml(img[2])}" alt="${escapeHtml(img[1])}" loading="lazy" referrerpolicy="no-referrer">` +
           (img[1] ? `<figcaption>${inline(img[1], opts)}</figcaption>` : "") +
           `</figure>`);
         i++;
@@ -308,7 +415,11 @@
       if (buf.length) out.push(`<p${srcOf(from, i - 1)}>${inline(buf.join(" "), opts)}</p>`);
     }
 
-    return { html: out.join("\n"), headings, mermaid: mermaidBlocks };
+    const html = out.join("\n").replace(
+      /<!--\s*kb:id:([\w-]+)\s*-->\s*(<(?:h[1-6]|p|ul|ol|pre|blockquote|table|figure|div|hr)\b)/g,
+      (m, id, tag) => tag + ' data-block-id="' + id + '"'
+    );
+    return { html, headings, mermaid: mermaidBlocks };
   }
 
   /* ============================================================
