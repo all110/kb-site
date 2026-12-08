@@ -1,0 +1,6 @@
+{
+  "envId": "inquisitive-primate-d1b3efa9a374",
+  "cloudrun": {
+    "name": "kb-judge"
+  }
+}

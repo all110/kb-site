@@ -1,0 +1,13 @@
+{
+  "name": "kb-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "求职知识库 CloudBase HTTP Function",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@cloudbase/node-sdk": "^3.10.0"
+  }
+}

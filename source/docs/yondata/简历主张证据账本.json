@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "owner": "郑佳明",
+  "updated_at": "2026-11-19",
+  "scope": "YonData / DataMaster 数据智能方向简历主张",
+  "responsibility_level_enum": ["参与", "负责模块", "主导方案或交付", "项目负责人"],
+  "verification_status_enum": ["已确认", "待确认", "已过期", "不采用"],
+  "claims": [
+    {
+      "id": "YD-001",
+      "source_fact": "负责 YonData 会话、消息、订阅三大模块的接口与表设计，包括 8 组 ida_data_master_* 核心表",
+      "candidate_wording": "负责 YonData 会话、消息、订阅三大模块的接口与表设计；以 ref_id + ytenant_id 逻辑关联组织 8 组核心表；Redis 分布式锁保证消息序号并发递增；订阅 = 对话定义 + 调度触发；分享 = 唯一 share_code + 消息 id 快照",
+      "responsibility_level": "负责模块",
+      "verification_status": "已确认",
+      "sources": [
+        "repos/iuap-data-analytic/chatbi/src/main/java/com/diwork/intelliv/workbench/chat/yondata/ (165 Java 文件, 14 包)",
+        "YonDataConversationMessageServiceImpl#getNextSequenceNo: MSG_SEQ_LOCK_{ytenantId}_{refId}",
+        "YonDataSubscriptionExecServiceImpl#execute(taskId, triggerId, history)",
+        "YonDataShareServiceImpl#createShare (shareCode 全局唯一校验 + messageIds JSON)",
+        "docs/yondata/简历句详解-会话订阅知识闭环.md"
+      ],
+      "allowed_uses": ["简历", "面试自述", "HR 开场白"],
+      "interview_details": [
+        "订阅双路径：triggerId 为空=立即执行复用调用方 token；非空=定时执行按订阅人+租户换 token",
+        "订阅执行成功与失败都回写 last_execute_date，避免前端显示卡住",
+        "订阅消息 metadata 记录 triggerId / executeTime / eventCount / requestBody",
+        "分享为无登录访问，用分享人权限代理取数，会话删除时级联失效"
+      ],
+      "boundary": "产品整体、前端（YonWork 侧）、调度平台属团队/兄弟团队；讲产品时用「我们」，讲模块时用「我」",
+      "risk_notes": "知识模块（ida_data_master_knowledge）归属需确认，当前按「参与」处理",
+      "last_verified": "2026-11-19"
+    },
+    {
+      "id": "YD-002",
+      "source_fact": "负责语义模型数据供给：字段检索、字段血缘追溯、场景权限、多语言元数据",
+      "candidate_wording": "负责为 ChatBI/DataAgent 提供语义模型数据供给：设计字段级检索表 ida_semantic_field_search（租户隔离 + 复合索引 + 1000/批分片 IN 查询），召回层叠加数据/对象权限与 DataAgent 场景权限，配合多语言元数据与字段血缘",
+      "responsibility_level": "负责模块",
+      "verification_status": "已确认",
+      "sources": [
+        "SemanticFieldSearchServiceImpl (iuap-data-common/datasource-provider)",
+        "chatbi/handler/* (IChatBIFieldTypeHandler / IChatBIModelSyncHandler / ChatBIModelSyncFactory)",
+        "DataAgentScenarioPermissionHelper (requestSource=DATA_AGENT)",
+        "fieldblood/ (ModelFieldBloodFactory + 6 handler)",
+        "DDL: ida_semantic_field_search (复合索引 ytenant_id + model_code + analysis_type + model_name + field_name)",
+        "docs/yondata/简历-YonData开发.md §二.1 / §二.4"
+      ],
+      "allowed_uses": ["简历", "面试自述", "HR 开场白"],
+      "interview_details": [
+        "为什么单独做检索表：语义模型是完整 JSON，字段多、跨模型检索要遍历；检索表把「可检索字段事实」抽出来，从解析大对象变成索引命中",
+        "三层防越权：ytenant_id 隔离 → 召回前数据/对象权限过滤 → DataAgent 场景权限在引擎层合并",
+        "同步一致性：模型保存/更新/删除时同步写/删检索表"
+      ],
+      "boundary": "数据供给 ≠ SQL 生成；Agent 编排层负责生成 SQL，本人提供其依赖的元数据与权限",
+      "risk_notes": "面试常被误认为 NL2SQL 是本人做的，需要主动区分",
+      "last_verified": "2026-11-19"
+    },
+    {
+      "id": "YD-003",
+      "source_fact": "字段场景、字段层级/类别、特征分析体系的参与",
+      "candidate_wording": "参与语义模型元数据建模：字段场景（10 类）与字段层级、字段类别；负责字段血缘追溯与特征分析链路的取数与翻译",
+      "responsibility_level": "参与",
+      "verification_status": "待确认",
+      "sources": [
+        "SceneType (10 类枚举), FieldCategory (3 类), field_layer",
+        "iuap-data-engine 特征链路",
+        "docs/yondata/简历-YonData开发.md §二.2 / §二.3"
+      ],
+      "allowed_uses": ["面试展开", "投数据平台方向时写"],
+      "interview_details": [
+        "字段场景解决：字段不是都能过滤/分组/聚合，把「能用在哪」变成显式元数据，设计态与运行态共用一套规则",
+        "特征复杂度：跨业务对象、档案、虚拟表、UNION、多选引用，还要处理精度、排序、懒加载、多语言、多方言翻译"
+      ],
+      "boundary": "「设计」还是「接入既有枚举」未确认；若为接入，只写「参与」",
+      "risk_notes": "投 AI 应用方向时不应作为第一梯队条目，避免叙事重心偏离 Agent 系统",
+      "last_verified": "2026-11-19"
+    },
+    {
+      "id": "YD-004",
+      "source_fact": "报表 SQL 动态优化配置机制",
+      "candidate_wording": "参与报表 SQL 动态优化配置机制：配置键为租户+对象+区域+用户+数据库方言，驱动 set 参数 / hint / 强制索引 / RBO 规则开关；SQL 解析成 AST 后按方言选优化工厂，执行规则链后打印回 SQL",
+      "responsibility_level": "参与",
+      "verification_status": "已确认",
+      "sources": [
+        "SqlOptimizeConfigPO (set_statements / hint_setting / force_index_setting / rbo_rules)",
+        "MatchSqlOptimizeConfig (query-engine sql/hint/)",
+        "IntellivSlowInterceptor (analyze-report)",
+        "engine-sql sql/optimize/rbo/ (factory 5 方言 + processor 9)",
+        "docs/yondata/SQL动态优化配置机制详解.md"
+      ],
+      "allowed_uses": ["简历（投数据平台/基础设施方向）", "面试展开"],
+      "interview_details": [
+        "RBO vs CBO：报表 SQL 是平台生成的，结构可控，规则改写确定性强可验证；CBO 属数据库内部",
+        "Left Join 裁剪依据：外层未引用该表字段；SQLAggrRelGraph 记录表达式归属表源",
+        "统计总条数走独立 PageCountQueryProcessor + countCache，可去掉一对一维表",
+        "改写正确性：只做裁未用字段/表、下推条件、去重，不改语义；单测 + EXPLAIN 对比"
+      ],
+      "boundary": "参与而非主导；原简历「设计」动词过强，建议改「参与」",
+      "risk_notes": "「基于执行计划拦截」措辞需收：实际是规则改写 + 计划验证，不是读 EXPLAIN 做决策",
+      "last_verified": "2026-11-19"
+    },
+    {
+      "id": "YD-005",
+      "source_fact": "Skill 生态规范、打包与统一发布；诊断技能",
+      "candidate_wording": "参与 YonData 技能生态的规范与发布：16 个 YonData 技能的目录规范、skill-package.yaml 打包声明、统一版本发布；存量校验从 24 个失败修复到 50/50 通过",
+      "responsibility_level": "参与",
+      "verification_status": "待确认",
+      "sources": [
+        "repos/iuap-dp-skills (77 个 SKILL.md, project/data-agent 28 个)",
+        "release_yondata_skills.py (set-version / preflight / publish-market)",
+        "docs/iuap-skill-standards-handoff-2026-07-29.md"
+      ],
+      "allowed_uses": ["简历（待确认后）", "面试展开（投研发效能/平台工程方向）"],
+      "interview_details": [
+        "打包流水线：校验 → 目录型/.skill/.zip → 市场 .tgz → publish-market；--dry-run 硬门禁",
+        "project/_shared 注入 vendor/yonyou_shared/，禁止技能自带 vendor 覆盖"
+      ],
+      "boundary": "本人是否经手待确认；未确认前不写进简历",
+      "risk_notes": "口述工作范围中未提及该部分",
+      "last_verified": "2026-11-19"
+    },
+    {
+      "id": "YD-006",
+      "source_fact": "跨 7 个仓库、143 个需求/缺陷单",
+      "candidate_wording": "跨 7 个仓库协同，累计闭环 143 个需求/缺陷单",
+      "responsibility_level": "参与",
+      "verification_status": "已确认",
+      "sources": [
+        "repos/ 下 7 个有提交的仓库",
+        "IA-* / BIP-BUG-* / YYY-DMP-F-* / SJZTGG-* 去重计数"
+      ],
+      "allowed_uses": ["简历", "面试展开"],
+      "interview_details": [
+        "被问「143 里你主导多少」时，准备分类口径：语义模型/字段检索类、YonData 会话订阅类、缺陷类"
+      ],
+      "boundary": "数字为仓库内单据去重总量，不完全等同于个人工作量",
+      "risk_notes": "避免使用基于提交数的「800+ 次提交」等表述，已从文档中移除",
+      "last_verified": "2026-11-19"
+    },
+    {
+      "id": "YD-007",
+      "source_fact": "用友工作时长与部门时间线",
+      "candidate_wording": "用友两年多；数据引擎约两年；2026 年转入数据智能做 YonData",
+      "responsibility_level": "项目负责人",
+      "verification_status": "待确认",
+      "sources": ["本人口述（2026-11 超聚变面试前整理）"],
+      "allowed_uses": ["简历", "面试自述", "HR 开场白"],
+      "interview_details": [],
+      "boundary": "以实际入职与转岗月份为准",
+      "risk_notes": "现有文档存在「三年左右 + 报表平台（当前）」的冲突说法（简历自我介绍.md），需统一为单一口径",
+      "last_verified": "2026-11-19"
+    }
+  ]
+}

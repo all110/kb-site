@@ -1,0 +1,228 @@
+大厂前端 AI 提效 T2UI、D2C 智能体落地实战，架构师带你了解百万年薪架构与设计思维
+直播回放：https://e2gaa.xetslk.com/sl/21Rkv1
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/LkEzdhrvvor13HxM0FQcvMsTneh   密码：&823i739
+
+大厂前端 AI 顶级 Agent 方案剖析，架构师拆解 T2UI、T2V、D2C、LLM_wiki、Harness、Loop 百万年薪级重难点
+直播回放：https://e2gaa.xetslk.com/sl/3zBSmK
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/XK5ld08IFoaFr2xP7qqcdfJmnCr   密码：r47@5357
+
+AI 赋能三维可视化、WebGis 开发最佳实践，百万年薪架构师带你跑通白精模到数字孪生落地全链路
+直播回放：https://e2gaa.xetslk.com/sl/3swTSK
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/Ayn1ddwexopMfbxQSLDc5woPnge   密码：1@416D65
+
+前端转型进阶 AI 全栈、FDE 路线全面剖析，技术专家分享怎么拿高薪 Offer or 成为 FDE、OPC
+直播回放：https://e2gaa.xetslk.com/sl/2bR6Sm
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/PSMtdpqEaosvTBx7s1uc6oydnYb   密码：44@79J83
+
+手撕开源 3W Star 智能数据库管理工具架构与源码实现，FDE 专家带你全盘分析智能体业务全链路设计闭环
+直播回放：https://e2gaa.xetslk.com/sl/3Miirr
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/Aw9Hd46fFoMLP2xnxXscSvpMnbd   密码：5@483y13
+
+基于 PI Agent 深入 Loop、Graph Engineering 详解，架构师带你拆解全球顶级 TS Agent 架构精要
+直播回放：https://e2gaa.xetslk.com/sl/1CXozf
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/IxnBdkxKyoAcABxDU76chDbHndd   密码：3239V&85
+
+大厂 AI 前端性能异常与 Agent 应用全链路监控实践，字节面试官：40K AI 大前端全栈岗位筛选门槛
+直播回放：https://e2gaa.xetslk.com/sl/94WBN
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/ZJyzdrWhwoGuSDxGFrncuc2zndh   密码：1694@93h
+
+DeepSeek Harness 核心原理与插件化体系设计精析，架构师带你吃透最新 Agent 内核设计原理
+直播回放：https://e2gaa.xetslk.com/sl/4eIzTG
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/JK1BdmKuXotrPoxgdFecVyPDnZb   密码：@1R72357
+
+DeepSeek Harness App 多端全栈微内核架构实践，大厂架构师带你从零实现 DSH 全端应用
+直播回放：https://e2gaa.xetslk.com/sl/usdGq
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/VU9Ud1a9BoHGBGxWXCxcyLWynSg   密码：1Q3677@5
+
+前端转 AI Agent 开发全景与职业机会全解析，一线 AI 架构师：抓住智能体这波红利，年薪 30W+ 只是起点
+直播回放：https://e2gaa.xetslk.com/sl/2FIHDG
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/MQtidYfYQoRG1exuQ2bc9raInjc   密码：5H38621#
+
+
+前端架构低代码到类 Figma AI D2C 智能研发链路升级，架构师带你前端进阶 Agent 全栈 40K+
+直播回放：https://e2gaa.xetslk.com/sl/1xpcjI
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/Wpy8ddoIxo7YGsx97dycttsJnSf   密码：742u8&37
+
+
+大厂前端 AI 工程化与组件库基建最佳实践，架构师带你速通 mcp、skill、vibecoding 前端神技
+直播回放：https://e2gaa.xetslk.com/sl/42oMpj
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/GPIXd9oDqod6TExmQ53cfJ1AnEh   密码：555F&444
+
+
+大厂前端复杂项目 AI 化业务改造方案精研，前大厂资深专家亲授薪资 double 秘籍
+直播回放：https://e2gaa.xetslk.com/sl/em0XN
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/FoqAdLrV3oDqujxkAd4c3WK8n5e   密码：914b2@36
+
+
+基于 LangChain.js、Nuxt.js 全栈 AI 开发指南，中大厂前端 AI 全栈最新招聘风向！
+直播回放：https://e2gaa.xetslk.com/sl/44TrUD
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/MkDzdhXaMofp1IxTcUUcEVwUnCh   密码：@1513U21
+
+
+基于 Next.js、LangChain.js AI 全栈开发最佳实践，中大厂高年薪前端 AI 全栈能力要到这个程度！
+直播回放：https://e2gaa.xetslk.com/sl/1fR4Ly
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/Tiw3dQ8jaoWtzMxLa90cvAxonb8   密码：6@73884p
+
+
+基于 Codex、Spec Coding 前端进阶 AI 全栈开发，架构师带你 30 分钟跑完企业全栈项目一个月工作闭环
+课程回放：https://e2gaa.xetslk.com/sl/3ZcetX
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/ClyFdFyYVodIPCx2GSxcZ6M0n9c   密码：#9H55515
+
+前端进阶 AI Agent 架构师斩获 50K+ Offer，3 个月达成学习路线与技能树全景深度剖析
+直播回放：https://e2gaa.xetslk.com/sl/C52tf
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/M0JIdeuYkoEZZ2xeyMWcZ2lsnVe   密码：111z776@
+
+
+类飞书文档与知识库问答智能体实战，架构师带你掌握大厂前端 AI 业务重难点
+直播回放：https://e2gaa.xetslk.com/sl/4lcT3t
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/Nqu4dsNlioZ2z1xp2tecHjc4nce   密码：3#54F344
+
+基于 Nest、LangChain 前端进阶 AI 全栈指南，字节面试官：没纯前端坑位了
+直播回放：https://e2gaa.xetslk.com/sl/1yERZA
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/MlUQdNyOTorBeDxCNW5cGRPRnle   密码：&1a42865
+
+初中级前端要么失业，要么进阶 AI Agent 全栈开发！架构师详解最佳学习路线
+直播回放：https://e2gaa.xetslk.com/sl/1ns4xd
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/FojKdyoT4o4SnxxusvFcVsKynpc   密码：v414&589
+
+
+D2C 类 Figma AI 企业级最新设计研发提效方案精析，架构师专讲设计、无代码、Vibe Coding 完整链路实践
+直播回放：https://e2gaa.xetslk.com/sl/1KJOu2
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/Qrd5dNP7NoOlhHxq4YTcyoHkn6b   密码：841R@434
+
+AI 前端面试与招聘最新风向解析，技术专家精讲 AGETNS、skils、mcp 完备体系
+直播回放：https://e2gaa.xetslk.com/sl/1woQvR
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/EgmUdcAmUoL8Vzx82czcA0AVnog   密码：5D1@7387
+
+Babel 8 进阶与前端 AI 业务编译器揭秘，字节面试官：50K+ 级飞书表格公式 parser AI 重难点
+直播回放：https://e2gaa.xetslk.com/sl/1UZ0zJ
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/I0yudxwwBoFNGHxelSYcl8u8nQb?from=from_copylink   密码：5X&62124
+
+基于 Vite8、tsdown 构建 Harness、Loop Agent 实战，架构师带你前端冲全栈 Agent 50W+
+直播回放：https://e2gaa.xetslk.com/sl/2jyP9L
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/K9xBdTITro1DmMxheIjcGxfjnRb   密码：19s47@51
+
+⛽ Vite 8 + AI 前端工程化落地精析，高级前端专家带你用 AI 重构前端架构体系
+直播回放：https://e2gaa.xetslk.com/sl/Yqhjg
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/F9Tad1932oilloxVFIHcJdIUnVe   密码：21#495K2
+
+🦀 LangGraph.js AI Agent 开发与架构指南，前端架构师专讲复杂智能体引擎实现
+直播回放：https://e2gaa.xetslk.com/sl/2wUk8
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/EcYIdYPr1oQPlyxvqWcc5mTvnzd   密码：#233e273
+
+
+🦞 Langchain.js AI 智能体架构与开发指南，前端架构师专讲 openclaw 引擎实现
+直播回放：https://e2gaa.xetslk.com/sl/32HHNk
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/OSKFd1BfKoA3fWxrY7UcV1c1nSd   密码：566@z159
+
+🦑 Deep Agents 企业级通用智能体开发精析，前端专家级进阶全栈 AI 路径拆解
+直播回放：https://e2gaa.xetslk.com/sl/3lbS2v
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/XYhAdpebBo3ZdHxNawxcnacWn3g   密码：51n#1263
+
+Claude Code 智能体架构与源码详解，AI 前端架构师编程 Agent 极速进阶
+直播回放：https://e2gaa.xetslk.com/sl/3bRhVh
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/KztrdX6Idoln0fxkmkpcaZkXnGc   密码：4@5V6956
+
+🌼 类 codex 编程智能体架构与实现详解，前端架构师 AI 提效战略蓝图
+直播回放：https://e2gaa.xetslk.com/sl/1pBGv8
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/BzUkdjegFoAlpxxqBnvckiQhnCc   密码：829633@v
+
+🦞 openclaw 系统级 AI 智能体架构与实现详解，百万年薪前端全栈 AI 修炼
+直播回放：https://e2gaa.xetslk.com/sl/3iU6Hd
+https://u19tul1sz9g.feishu.cn/docx/PBHtdbIPRodFTbxbZ84cyMaunrr  密码：6728#5m1
+
+🙏 大厂前端 Vibe Coding 实践与面试指南，字节面试官：初中级前端开发将由 AI 全线取代
+直播回放：https://e2gaa.xetslk.com/sl/1JPqM
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/K1VHdNmsNolK1oxYIKKcBDEanCc   密码：34791S8@
+
+🐝 AI 前端 BI 商业智能自动化分析引擎架构设计与实践，字节面试官：你的数据可视化开发经验已过时
+直播回放：https://e2gaa.xetslk.com/sl/YQd39
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/KGszdr6LOoWqUBxpSzvc8WJNnBd   密码：#58x4451
+
+🦸‍♂️ Next.js AI Agents 开发最佳实践与面试指南，字节面试官：我们只要有 AI 开发经验的前端
+直播回放：https://e2gaa.xetslk.com/sl/3vOLVq
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/MpNgdxOM1oyYpPxaUP7ckf72nyh   密码：3@9Y1548
+
+🌾 基于 nestjs、langchain、tauri 大厂 AI 大前端应用全栈开发揭秘，字节面试官：这么全能的候选人很少见！
+直播回放：https://e2gaa.xetslk.com/sl/4o4HLo
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/GmWtdf7QQoxadqxoK9Acay0pncd   密码：59714Q3@
+
+🐘 AI 前端开发 Typescript、Zod 极速进阶与最佳实践，字节面试官：这是当下招聘 AI 全栈最基本要求
+直播回放：https://e2gaa.xetslk.com/sl/37bBdS
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/CKN4d6HkDoG3fNxqXKic7XNdnrb   密码：9#j36953
+
+😱 前端性能与异常监控平台 AI 化全链路设计与实践，字节面试官：掌握这整套拿个 40K+ 问题不大
+直播回放：https://e2gaa.xetslk.com/sl/4kzBzh
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/XkY1dml25ozEvTxJfMucju2Anjc   密码：81u754@1
+
+👨‍🎤 Nuxt.js AI Agents 开发最佳实践与面试指南，字节面试官：有 AI 开发经验的前端上分
+直播回放：https://e2gaa.xetslk.com/sl/1rGb7L
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/H9SmdboM8om6cTx4chcctFuknrh   密码：#34Z6836
+
+
+🦇 基于 Typescript AI Agents 框架揭秘，前端专家就当手搓 langgraph 源码！
+直播回放：https://e2gaa.xetslk.com/sl/3cU0zn
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/YJ2YdlMGiofHFfxC0PBcpabtnFf   密码：1f96924&
+
+👝 基于 yjs 智能文档、AI 代码编辑器、数字孪生编辑器协同实战，高级前端专家带你掌握百万年薪级项目架构亮点
+直播回放：https://e2gaa.hk.xet.citv.cn/sl/4mleZs
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/FEUMdqYZooicN8xqXzycyhlDn2f   密码：43M5262@
+
+🌿 基于 react-native、langchain、nestjs 类 deepseek App 全栈开发揭秘，字节面试官：百万年薪前端要求啥都会！
+直播回放：https://e2gaa.xetslk.com/sl/3CzdRn
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/VR9fdLKwnopTojxIC4vcb3Munsc   密码：1@69C159
+
+🌴 基于 electron、langgraph 大厂 AI 工作流编排应用架构揭秘，AI 前端全栈架构师高分项目重难点解析
+直播回放：https://e2gaa.xetslk.com/sl/1VJ7cG
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/SpRndJeino9v7exkkhgcazLqndf   密码：517B2@39
+
+AI 前端 UI 组件库架构设计与开发实战，字节面试官：说说基于 monorepo 架构前端基建 AI 应用场景
+直播回放：https://e2gaa.xetslk.com/sl/24BbiE
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/YKOrdx3Meo3I3yxTISzcAv7Xnbg   密码：393d1@92
+
+🏓 Babel 进阶与前端 AI 编译器揭秘，字节面试官：50K+ 飞书表格公式 parser AI 重难点
+直播回放：https://e2gaa.xetslk.com/sl/xpjFy
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/GvkQdC4ORojg7VxlV13c0A1knqP   密码：9855#2g5
+
+🐨 Vite AI 前端工程智能化落地案例与架构精析，字节面试官：AI 已全面渗透到前端架构体系
+直播回放：https://e2gaa.xetslk.com/sl/rCxZw
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/QG0adqArHoYzDbxkvZ9cSFAOnJb   密码：U789#746
+
+前端监控 AI 智能化全链路大厂最佳实践，字节架构师：未来 AI 将完全取代初中级前后端开发
+直播回放：https://e2gaa.xetslk.com/sl/SGCfN
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/Feq8dyeGEob755xF25wcfpmfn8g   密码：41J9253&
+
+
+🍼 基于 pnpm monorepo 大厂 AI 全栈工程化设计，高级前端专家传授高价值项目架构心法
+直播回放：https://e2gaa.xetslk.com/sl/3DvDv1
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/TaXMdJ6ynoHOTjxncLfc3Oo2nzc   密码：76884#N1
+
+【前端智能体 Ollama + Deepseek AI 开发平台全链路设计与实践，特邀字节专家分享前端人高光时刻】
+直播回放：https://bcsnv.xetslk.com/sl/3Rt5lA
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/QxXfdLFEXoHaUOxr0SccljC7nkg?from=from_copylink   密码：3@5277L9
+
+【类扣子、Dify AI 应用引擎架构设计与实践，前端专家助你武装 AI 开发平台业务与架构思维】
+直播回放：https://bcsnv.xetslk.com/sl/D0ywp
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/ZqW4dMKKcoZNzpxcUWbcxMj9nmg   密码：X#272626
+
+🎠 前端 AI 智能体类 Dify  AI 开发平台全链路设计与核心重难点，前端专家带你用 AI 业务经验错位竞争
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/CtdodPsooolIh5xFm5gcItmUnvf   密码：8j56414@
+回放链接：https://e2gaa.hk.xet.citv.cn/sl/1QxEJb
+
+🦗 前端专家必会类扣子  AI Agent 平台全链路架构设计与实践，高级前端专家助你借 AI 业务润色高分简历
+直播回放：https://e2gaa.hk.xet.citv.cn/sl/4lceaY
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/Yx4xdRdUKoA9R7xSle3cbBuSnnL   密码：574191@C
+
+前端破局 AI 应用开发，特邀字节大佬分享字节系 AI 场景落地应用与 AI 引擎编排流程【内部培训版】
+直播回放：https://bcsnv.xetlk.com/sl/2eyX1h
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/SBf8dcstdo0wn8xwsjLc5xkPnch   密码：256#K788
+
+🐗 Nodejs 全栈 AI 开发极速进阶实战，高级前端专家帮你补足前端 AI 面试重难点
+直播回放：https://e2gaa.hk.xet.citv.cn/sl/3Tc9Ya
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/ZPJUdIatYoIODwx0Z3wcLsaCn7b   密码：67v@7248
+
+🍝 前端工作流编辑器 + AI Agent 引擎架构实践，高级前端专家详解智能体引擎面试精要
+直播回放：https://e2gaa.xetslk.com/sl/2ndj0W
+飞书链接：https://u19tul1sz9g.feishu.cn/docx/ZEYTd2g7VosAsdx8E2dcpZ9GnXg   密码：8#165F49
+
+

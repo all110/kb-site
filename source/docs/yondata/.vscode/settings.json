@@ -1,0 +1,19 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "dbproxy.diwork.com",
+            "port": 12368,
+            "driver": "MySQL",
+            "database": "crm",
+            "username": "service_rw_20250923",
+            "password": "NmJPS6zO2sxSL2nr",
+            "name": "CRM"
+        }
+    ]
+}

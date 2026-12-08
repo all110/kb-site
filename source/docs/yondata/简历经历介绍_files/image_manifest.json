@@ -1,0 +1,158 @@
+[
+  {
+    "index": 1,
+    "filename": "image1.png",
+    "original_filename": "image1.png",
+    "asset_kind": "bitmap",
+    "svg_renderable": true,
+    "pptx_native_supported": true,
+    "source_kind": "pptx_picture",
+    "source_ext": ".png",
+    "source_target": "ppt/media/image1.png",
+    "content_type": "image/png",
+    "display_left_emu": 676656,
+    "display_top_emu": 1371600,
+    "display_width_emu": 5989320,
+    "display_height_emu": 2769764,
+    "display_width_in": 6.55,
+    "display_height_in": 3.0291,
+    "display_ratio": 2.162394,
+    "pixel_width": 1265,
+    "pixel_height": 585,
+    "pixel_ratio": 2.162393,
+    "occurrences": [
+      {
+        "slide_index": 5,
+        "shape_name": "Picture 7",
+        "display_left_emu": 676656,
+        "display_top_emu": 1371600,
+        "display_width_emu": 5989320,
+        "display_height_emu": 2769764,
+        "display_width_in": 6.55,
+        "display_height_in": 3.0291,
+        "display_ratio": 2.162394
+      }
+    ],
+    "usage_count": 1,
+    "display_ratio_variants": [
+      2.162394
+    ]
+  },
+  {
+    "index": 2,
+    "filename": "image2.png",
+    "original_filename": "image2.png",
+    "asset_kind": "bitmap",
+    "svg_renderable": true,
+    "pptx_native_supported": true,
+    "source_kind": "pptx_picture",
+    "source_ext": ".png",
+    "source_target": "ppt/media/image2.png",
+    "content_type": "image/png",
+    "display_left_emu": 6903720,
+    "display_top_emu": 1371600,
+    "display_width_emu": 4617720,
+    "display_height_emu": 4235337,
+    "display_width_in": 5.05,
+    "display_height_in": 4.6318,
+    "display_ratio": 1.090284,
+    "pixel_width": 1268,
+    "pixel_height": 1163,
+    "pixel_ratio": 1.090284,
+    "occurrences": [
+      {
+        "slide_index": 5,
+        "shape_name": "Picture 10",
+        "display_left_emu": 6903720,
+        "display_top_emu": 1371600,
+        "display_width_emu": 4617720,
+        "display_height_emu": 4235337,
+        "display_width_in": 5.05,
+        "display_height_in": 4.6318,
+        "display_ratio": 1.090284
+      }
+    ],
+    "usage_count": 1,
+    "display_ratio_variants": [
+      1.090284
+    ]
+  },
+  {
+    "index": 3,
+    "filename": "image3.png",
+    "original_filename": "image3.png",
+    "asset_kind": "bitmap",
+    "svg_renderable": true,
+    "pptx_native_supported": true,
+    "source_kind": "pptx_picture",
+    "source_ext": ".png",
+    "source_target": "ppt/media/image3.png",
+    "content_type": "image/png",
+    "display_left_emu": 676656,
+    "display_top_emu": 1371600,
+    "display_width_emu": 6309360,
+    "display_height_emu": 3384708,
+    "display_width_in": 6.9,
+    "display_height_in": 3.7016,
+    "display_ratio": 1.864078,
+    "pixel_width": 1920,
+    "pixel_height": 1030,
+    "pixel_ratio": 1.864078,
+    "occurrences": [
+      {
+        "slide_index": 6,
+        "shape_name": "Picture 7",
+        "display_left_emu": 676656,
+        "display_top_emu": 1371600,
+        "display_width_emu": 6309360,
+        "display_height_emu": 3384708,
+        "display_width_in": 6.9,
+        "display_height_in": 3.7016,
+        "display_ratio": 1.864078
+      }
+    ],
+    "usage_count": 1,
+    "display_ratio_variants": [
+      1.864078
+    ]
+  },
+  {
+    "index": 4,
+    "filename": "image4.png",
+    "original_filename": "image4.png",
+    "asset_kind": "bitmap",
+    "svg_renderable": true,
+    "pptx_native_supported": true,
+    "source_kind": "pptx_picture",
+    "source_ext": ".png",
+    "source_target": "ppt/media/image4.png",
+    "content_type": "image/png",
+    "display_left_emu": 676656,
+    "display_top_emu": 5259228,
+    "display_width_emu": 6309360,
+    "display_height_emu": 2051662,
+    "display_width_in": 6.9,
+    "display_height_in": 2.2437,
+    "display_ratio": 3.075243,
+    "pixel_width": 1267,
+    "pixel_height": 412,
+    "pixel_ratio": 3.075243,
+    "occurrences": [
+      {
+        "slide_index": 6,
+        "shape_name": "Picture 10",
+        "display_left_emu": 676656,
+        "display_top_emu": 5259228,
+        "display_width_emu": 6309360,
+        "display_height_emu": 2051662,
+        "display_width_in": 6.9,
+        "display_height_in": 2.2437,
+        "display_ratio": 3.075243
+      }
+    ],
+    "usage_count": 1,
+    "display_ratio_variants": [
+      3.075243
+    ]
+  }
+]

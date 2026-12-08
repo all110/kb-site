@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型配置 · YonData 面试知识库</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>Y</text></svg>">
+<link rel="stylesheet" href="assets/dialog.css?v=52">
+<style>
+:root {
+  --bg: #ffffff; --bg-sub: #f7f8fa; --bg-elev: #ffffff; --bg-hover: #f1f3f6;
+  --bg-active: #eaf1ff; --border: #e6e8eb; --border-strong: #d3d8de;
+  --text: #171a1d; --text-sub: #59626f; --text-dim: #8b95a4;
+  --accent: #2563eb; --accent-hover: #1d4ed8; --accent-soft: #eef4ff;
+  --ok: #0f9d58; --warn: #b45309; --warn-soft: #fef6e7; --danger: #dc2626;
+  --code-bg: #f6f8fa; --code-border: #e6e8eb;
+  --shadow-1: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  --shadow-2: 0 6px 18px rgba(16,24,40,.10), 0 2px 6px rgba(16,24,40,.06);
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --bg-sub: #141922; --bg-elev: #171d26; --bg-hover: #1d242f;
+  --bg-active: #17243c; --border: #242c38; --border-strong: #33404f;
+  --text: #e6e9ee; --text-sub: #a3adbc; --text-dim: #6f7b8c;
+  --accent: #6ea3ff; --accent-hover: #8ab6ff; --accent-soft: #16233a;
+  --ok: #4ade80; --warn: #fbbf24; --warn-soft: #2a2113; --danger: #f87171;
+  --code-bg: #121821; --code-border: #232c39;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.4); --shadow-2: 0 8px 24px rgba(0,0,0,.5);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans); font-size: 14.5px; line-height: 1.7;
+  color: var(--text); background: var(--bg-sub); min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: 12.5px; background: var(--code-bg);
+  border: 1px solid var(--code-border); border-radius: 4px; padding: 1px 5px; }
+
+.wrap { max-width: 940px; margin: 0 auto; padding: 40px 24px 80px; }
+
+.top { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+.top h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.01em; }
+.top p { margin: 0; color: var(--text-sub); font-size: 13.5px; }
+.top .spacer { flex: 1; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+
+.btn {
+  font: inherit; font-size: 13.5px; padding: 7px 14px; border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong); background: var(--bg-elev);
+  color: var(--text); cursor: pointer; white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn:hover { background: var(--bg-hover); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--text-sub); }
+.btn.ghost:hover { background: var(--bg-hover); color: var(--text); }
+.btn.danger { color: var(--danger); border-color: var(--border); }
+.btn.danger:hover { background: var(--warn-soft); border-color: var(--danger); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.sm { padding: 4px 10px; font-size: 12.5px; }
+
+.card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--r-md);
+  box-shadow: var(--shadow-1); margin-bottom: 16px;
+}
+.card-head {
+  display: flex; align-items: center; gap: 10px; padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.card-head h2 { margin: 0; font-size: 14.5px; font-weight: 650; }
+.card-head .spacer { flex: 1; }
+.card-body { padding: 18px; }
+
+.banner {
+  padding: 12px 16px; border-radius: var(--r-md); margin-bottom: 20px;
+  font-size: 13.5px; display: flex; gap: 10px; align-items: flex-start;
+  border: 1px solid var(--border);
+}
+.banner.warn { background: var(--warn-soft); border-color: rgba(180,83,9,.3); }
+.banner.err { background: rgba(220,38,38,.06); border-color: rgba(220,38,38,.3); }
+.banner b { font-weight: 650; }
+
+/* 模型列表 */
+.mlist { display: flex; flex-direction: column; gap: 10px; }
+.mitem {
+  display: flex; gap: 14px; align-items: flex-start;
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 14px 16px; background: var(--bg-elev);
+  transition: border-color .15s, background .15s;
+}
+.mitem.on { border-color: var(--accent); background: var(--accent-soft); }
+.mitem .radio {
+  margin-top: 3px; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--border-strong); flex: none; cursor: pointer;
+  position: relative;
+}
+.mitem.on .radio { border-color: var(--accent); }
+.mitem.on .radio::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--accent);
+}
+.mitem-main { flex: 1; min-width: 0; }
+.mitem-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mitem-title strong { font-size: 14.5px; font-weight: 650; }
+.mitem-meta {
+  margin-top: 3px; font-family: var(--font-mono); font-size: 12px;
+  color: var(--text-dim); word-break: break-all;
+}
+.mitem-note { margin-top: 4px; font-size: 12.5px; color: var(--text-sub); }
+.mitem-actions { display: flex; gap: 6px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+
+.tag {
+  font-size: 11.5px; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text-sub); background: var(--bg);
+  white-space: nowrap;
+}
+.tag.ok { color: var(--ok); border-color: rgba(15,157,88,.35); background: rgba(15,157,88,.08); }
+.tag.warn { color: var(--warn); border-color: rgba(180,83,9,.35); background: var(--warn-soft); }
+.tag.err { color: var(--danger); border-color: rgba(220,38,38,.35); background: rgba(220,38,38,.07); }
+
+.empty {
+  text-align: center; padding: 34px 18px; color: var(--text-dim); font-size: 13.5px;
+}
+
+/* 表单 */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 16px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 12.5px; font-weight: 600; color: var(--text-sub); }
+.field label .opt { font-weight: 400; color: var(--text-dim); }
+.field input, .field select, .field textarea {
+  font: inherit; font-size: 13.5px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm); padding: 8px 10px; width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.field .hint { font-size: 12px; color: var(--text-dim); }
+.field-row { display: flex; gap: 8px; }
+.field-row input { flex: 1; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.chip {
+  font: inherit; font-size: 12.5px; padding: 4px 11px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--bg-elev);
+  color: var(--text-sub); cursor: pointer;
+}
+.chip:hover { background: var(--bg-hover); color: var(--text); }
+
+.actions { display: flex; gap: 8px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+.actions .spacer { flex: 1; }
+
+.result {
+  margin-top: 14px; padding: 10px 12px; border-radius: var(--r-sm);
+  font-size: 13px; border: 1px solid var(--border); background: var(--bg-sub);
+  display: none;
+}
+.result.show { display: block; }
+.result.ok { border-color: rgba(15,157,88,.35); background: rgba(15,157,88,.07); }
+.result.err { border-color: rgba(220,38,38,.35); background: rgba(220,38,38,.06); }
+.result .mono { font-family: var(--font-mono); font-size: 12px; word-break: break-all; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(10px);
+  background: #171a1d; color: #fff; font-size: 13px; padding: 9px 16px;
+  border-radius: 999px; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; z-index: 50;
+}
+.toast.show { opacity: .95; transform: translateX(-50%) translateY(0); }
+
+.steps { margin: 0; padding-left: 20px; color: var(--text-sub); font-size: 13.5px; }
+.steps li { margin: 4px 0; }
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .wrap { padding: 24px 16px 60px; }
+  .mitem { flex-wrap: wrap; }
+  .mitem-actions { width: 100%; justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <h1>模型配置</h1>
+      <p>给知识库的内置 AI 选一个模型。密钥只写本机 <code>docs/yondata-kb/.runtime/ai-models.json</code>，不进仓库。</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="top-actions">
+      <button id="themeBtn" class="btn ghost" type="button" title="切换主题">◐</button>
+      <a class="btn" href="/">← 回到知识库</a>
+    </div>
+  </div>
+
+  <div id="offlineBanner" class="banner warn" hidden>
+    <span>⚠</span>
+    <div>
+      <b>没连上本地服务。</b>
+      这个页面需要通过 <code>python docs/yondata-kb/tools/kb_server.py</code> 启动的服务打开，
+      地址是 <code>http://127.0.0.1:8766/models.html</code>。直接双击 HTML 文件的话，浏览器不允许它访问配置接口。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>已配置的模型</h2>
+      <span id="countTag" class="tag">0 个</span>
+      <div class="spacer"></div>
+      <button id="refreshBtn" class="btn sm" type="button">刷新</button>
+    </div>
+    <div class="card-body">
+      <div id="list" class="mlist">
+        <div class="empty">正在读取…</div>
+      </div>
+      <p class="field hint" style="margin:14px 0 0">
+        点左边的圆点切换当前使用的模型；站点里改写时用的就是它。
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2 id="formTitle">添加模型</h2>
+      <div class="spacer"></div>
+      <button id="cancelEdit" class="btn ghost sm" type="button" hidden>取消修改</button>
+    </div>
+    <div class="card-body">
+      <div class="presets" id="presets"></div>
+
+      <form id="form" autocomplete="off">
+        <div class="grid">
+          <div class="field">
+            <label for="fName">显示名 <span class="opt">（留空用模型名）</span></label>
+            <input id="fName" type="text" placeholder="例如：DeepSeek 主力">
+          </div>
+          <div class="field">
+            <label for="fModel">模型名 <span class="opt">（必填）</span></label>
+            <input id="fModel" type="text" placeholder="例如：deepseek-chat" required>
+          </div>
+          <div class="field full">
+            <label for="fBase">接口地址 <span class="opt">（OpenAI 兼容的 Base URL，不含 /chat/completions）</span></label>
+            <input id="fBase" type="text" placeholder="https://api.deepseek.com/v1" required>
+          </div>
+          <div class="field full">
+            <label for="fKey">API Key <span class="opt">（留空沿用原值；本地 Ollama 可不填）</span></label>
+            <div class="field-row">
+              <input id="fKey" type="password" placeholder="sk-… 或 env:KB_AI_API_KEY" autocomplete="new-password">
+              <button id="eyeBtn" class="btn" type="button" title="显示/隐藏">显示</button>
+            </div>
+            <span class="hint">填 <code>env:变量名</code> 表示从环境变量读取，密钥完全不落到配置文件里。</span>
+          </div>
+          <div class="field full">
+            <label for="fNote">备注 <span class="opt">（可选）</span></label>
+            <input id="fNote" type="text" placeholder="例如：公司内网网关，仅办公网可用">
+          </div>
+        </div>
+
+        <div id="testResult" class="result"></div>
+
+        <div class="actions">
+          <button id="saveBtn" class="btn primary" type="submit">保存</button>
+          <button id="testBtn" class="btn" type="button">测试连通性</button>
+          <div class="spacer"></div>
+          <span class="hint" id="formHint" style="font-size:12px;color:var(--text-dim)"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>怎么用</h2></div>
+    <div class="card-body">
+      <ol class="steps">
+        <li>上面添加一个模型，点右边的圆点设为当前模型。</li>
+        <li>回到 <a href="/">知识库</a>，框选正文或右键点一张图，写下要求后回车。</li>
+        <li>右侧面板徽章显示「本地模型 · 模型名」就说明走的是你选的模型。</li>
+      </ol>
+      <p class="hint" style="margin:12px 0 0;font-size:12.5px;color:var(--text-dim)">
+        没配模型时，除「更精炼 / 更口语 / 修正标点」三条离线规则外，其余改写会提示去配置模型。
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="assets/dialog.js?v=52"></script>
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { models: [], activeId: null, editing: null, busy: false };
+
+  var PRESET_LIST = [
+    { name: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+    { name: "DeepSeek", baseUrl: "https://api.deepseek.com/v1", model: "deepseek-chat" },
+    { name: "通义千问（DashScope 兼容）", baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "qwen-plus" },
+    { name: "智谱 GLM", baseUrl: "https://open.bigmodel.cn/api/paas/v4", model: "glm-4-flash" },
+    { name: "Kimi（月之暗面）", baseUrl: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k" },
+    { name: "本地 Ollama", baseUrl: "http://127.0.0.1:11434/v1", model: "qwen2.5:7b" }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  async function api(path, opts) {
+    var res = await fetch(path, Object.assign({ headers: { "Content-Type": "application/json" } }, opts || {}));
+    var data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      var msg = (data && data.error && data.error.message) || ("HTTP " + res.status);
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  /* ---------------- 主题 ---------------- */
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    // 与站点共用 kb:theme，且按站点的存法写成 JSON 字符串
+    try { localStorage.setItem("kb:theme", JSON.stringify(t)); } catch (e) {}
+  }
+  (function initTheme() {
+    var t = null;
+    try {
+      var raw = localStorage.getItem("kb:theme");
+      t = raw ? JSON.parse(raw) : null;
+    } catch (e) { t = null; }
+    if (t !== "dark" && t !== "light") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    applyTheme(t);
+  })();
+  $("themeBtn").addEventListener("click", function () {
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  /* ---------------- 列表 ---------------- */
+
+  function renderList() {
+    var list = $("list");
+    $("countTag").textContent = state.models.length + " 个";
+    if (!state.models.length) {
+      list.innerHTML = '<div class="empty">还没有模型。用下面的表单添加一个，或点上面的预设卡片。</div>';
+      return;
+    }
+    list.innerHTML = state.models.map(function (m) {
+      var on = m.id === state.activeId;
+      var tags = [];
+      if (on) tags.push('<span class="tag ok">使用中</span>');
+      if (m.hasKey) tags.push(m.fromEnv
+        ? '<span class="tag">密钥来自环境变量</span>'
+        : '<span class="tag">密钥 ' + esc(m.keyHint) + '</span>');
+      else tags.push('<span class="tag warn">无密钥</span>');
+      return '' +
+        '<div class="mitem' + (on ? " on" : "") + '" data-id="' + esc(m.id) + '">' +
+          '<div class="radio" role="button" tabindex="0" aria-label="设为当前模型" data-act="activate"></div>' +
+          '<div class="mitem-main">' +
+            '<div class="mitem-title"><strong>' + esc(m.name) + '</strong>' + tags.join("") + '</div>' +
+            '<div class="mitem-meta">' + esc(m.model) + ' · ' + esc(m.baseUrl) + '</div>' +
+            (m.note ? '<div class="mitem-note">' + esc(m.note) + '</div>' : "") +
+          '</div>' +
+          '<div class="mitem-actions">' +
+            '<button class="btn sm" type="button" data-act="test">测试</button>' +
+            '<button class="btn sm" type="button" data-act="edit">修改</button>' +
+            '<button class="btn sm danger" type="button" data-act="delete">删除</button>' +
+          '</div>' +
+        '</div>';
+    }).join("");
+  }
+
+  async function loadList() {
+    try {
+      var data = await api("/api/models");
+      state.models = data.models || [];
+      state.activeId = data.activeId || null;
+      $("offlineBanner").hidden = true;
+      renderList();
+    } catch (e) {
+      $("offlineBanner").hidden = false;
+      $("list").innerHTML = '<div class="empty">读取失败：' + esc(e.message) + '</div>';
+    }
+  }
+
+  $("list").addEventListener("click", async function (e) {
+    var item = e.target.closest(".mitem");
+    if (!item) return;
+    var act = e.target.closest("[data-act]");
+    if (!act) return;
+    var id = item.getAttribute("data-id");
+    var m = state.models.find(function (x) { return x.id === id; });
+    if (!m) return;
+
+    var kind = act.getAttribute("data-act");
+    if (kind === "activate") {
+      try {
+        await api("/api/models/active", { method: "POST", body: JSON.stringify({ id: id }) });
+        state.activeId = id;
+        renderList();
+        toast("已切换到 " + m.name);
+      } catch (err) { toast("切换失败：" + err.message); }
+    } else if (kind === "delete") {
+      if (!(await KBDialog.confirm("删除模型「" + m.name + "」？密钥也会一起从本机配置文件里删掉。"))) return;
+      try {
+        var r = await api("/api/models/delete", { method: "POST", body: JSON.stringify({ id: id }) });
+        state.activeId = r.activeId || null;
+        if (state.editing && state.editing.id === id) resetForm();
+        await loadList();
+        toast("已删除");
+      } catch (err) { toast("删除失败：" + err.message); }
+    } else if (kind === "edit") {
+      startEdit(m);
+    } else if (kind === "test") {
+      await testById(id, act);
+    }
+  });
+
+  $("list").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var radio = e.target.closest(".radio");
+    if (!radio) return;
+    e.preventDefault();
+    radio.click();
+  });
+
+  /* ---------------- 表单 ---------------- */
+
+  function renderPresets() {
+    $("presets").innerHTML = PRESET_LIST.map(function (p, i) {
+      return '<button class="chip" type="button" data-i="' + i + '">' + esc(p.name) + '</button>';
+    }).join("");
+  }
+
+  $("presets").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-i]");
+    if (!b) return;
+    var p = PRESET_LIST[Number(b.getAttribute("data-i"))];
+    if (!p) return;
+    $("fBase").value = p.baseUrl;
+    $("fModel").value = p.model;
+    if (!$("fName").value || state.editing) $("fName").value = p.name;
+    showTest("", "");
+    $("fModel").focus();
+  });
+
+  function startEdit(m) {
+    state.editing = m;
+    $("formTitle").textContent = "修改模型：" + m.name;
+    $("cancelEdit").hidden = false;
+    $("fName").value = m.name || "";
+    $("fBase").value = m.baseUrl || "";
+    $("fModel").value = m.model || "";
+    $("fNote").value = m.note || "";
+    $("fKey").value = "";
+    $("fKey").placeholder = m.hasKey
+      ? "留空沿用已保存的密钥（" + (m.keyHint || "已有") + "）"
+      : "这个模型还没有密钥";
+    $("formHint").textContent = "正在修改已有模型";
+    showTest("", "");
+    $("fName").focus();
+    document.querySelector(".wrap").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function resetForm() {
+    state.editing = null;
+    $("formTitle").textContent = "添加模型";
+    $("cancelEdit").hidden = true;
+    $("form").reset();
+    $("fKey").placeholder = "sk-… 或 env:KB_AI_API_KEY";
+    $("formHint").textContent = "";
+    showTest("", "");
+  }
+
+  $("cancelEdit").addEventListener("click", function () { resetForm(); toast("已取消修改"); });
+
+  $("eyeBtn").addEventListener("click", function () {
+    var inp = $("fKey");
+    inp.type = inp.type === "password" ? "text" : "password";
+    $("eyeBtn").textContent = inp.type === "password" ? "显示" : "隐藏";
+  });
+
+  function showTest(kind, html) {
+    var box = $("testResult");
+    box.className = "result" + (kind ? " show " + kind : "");
+    box.innerHTML = html;
+  }
+
+  function formPayload() {
+    var p = {
+      name: $("fName").value.trim(),
+      baseUrl: $("fBase").value.trim(),
+      model: $("fModel").value.trim(),
+      note: $("fNote").value.trim()
+    };
+    var key = $("fKey").value.trim();
+    if (key) p.apiKey = key;
+    if (state.editing) p.id = state.editing.id;
+    return p;
+  }
+
+  async function testById(id, btn) {
+    var old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "测试中…"; }
+    try {
+      var r = await api("/api/test", { method: "POST", body: JSON.stringify({ id: id }) });
+      if (r.ok) toast("连通正常（" + r.ms + " ms）：" + (r.model || "") + (r.note ? "　· " + r.note : ""));
+      else toast("测试失败：" + (r.error || "未知错误"));
+    } catch (e) {
+      toast("测试失败：" + e.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = old; }
+    }
+  }
+
+  $("testBtn").addEventListener("click", async function () {
+    var p = formPayload();
+    if (!p.baseUrl || !p.model) { showTest("err", "先填接口地址和模型名。"); return; }
+    if (state.editing && !p.apiKey) p.apiKey = undefined;
+    var btn = $("testBtn");
+    btn.disabled = true; btn.textContent = "测试中…";
+    showTest("", "");
+    try {
+      var r = await api("/api/test", { method: "POST", body: JSON.stringify(p) });
+      if (r.ok) {
+        showTest("ok", "✓ 连通正常，用时 <b>" + r.ms + " ms</b>" +
+          (r.model ? "，实际模型 <code>" + esc(r.model) + "</code>" : "") +
+          (r.reply ? "，回复：<span class=\"mono\">" + esc(r.reply) + "</span>" : "") +
+          (r.note ? "<br><span style=\"color:var(--warn)\">注意：" + esc(r.note) + "</span>" : ""));
+      } else {
+        showTest("err", "✕ 测试失败：<span class=\"mono\">" + esc(r.error || "未知错误") + "</span>");
+      }
+    } catch (e) {
+      showTest("err", "✕ " + esc(e.message));
+    } finally {
+      btn.disabled = false; btn.textContent = "测试连通性";
+    }
+  });
+
+  $("form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var p = formPayload();
+    if (!p.model) { showTest("err", "模型名不能为空。"); return; }
+    if (!/^https?:\/\//.test(p.baseUrl)) { showTest("err", "接口地址要以 http:// 或 https:// 开头。"); return; }
+    var btn = $("saveBtn");
+    btn.disabled = true; btn.textContent = "保存中…";
+    try {
+      var r = await api("/api/models", { method: "POST", body: JSON.stringify(p) });
+      var wasEditing = !!state.editing;
+      resetForm();
+      await loadList();
+      toast(wasEditing ? "已保存修改" : "已添加模型");
+      if (!r.activeId) {
+        await api("/api/models/active", { method: "POST", body: JSON.stringify({ id: r.model.id }) });
+        await loadList();
+      }
+      if (!r.model.hasKey && !r.model.fromEnv && !/127\.0\.0\.1|localhost/.test(p.baseUrl)) {
+        showTest("", "");
+      }
+    } catch (err) {
+      showTest("err", "✕ 保存失败：" + esc(err.message));
+    } finally {
+      btn.disabled = false; btn.textContent = "保存";
+    }
+  });
+
+  $("refreshBtn").addEventListener("click", function () { loadList(); toast("已刷新"); });
+
+  /* ---------------- 启动 ---------------- */
+
+  renderPresets();
+  loadList();
+})();
+</script>
+</body>
+</html>

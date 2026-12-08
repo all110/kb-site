@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-kb-scroll="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二叉树类型图文详解</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --text:#0f172a; --sub:#475569; --dim:#64748b;
+  --line:#e2e8f0; --line-2:#cbd5e1; --accent:#4f46e5; --accent-2:#7c3aed;
+  --soft:#eef2ff; --ok:#047857; --ok-bg:#ecfdf5; --warn:#b45309; --warn-bg:#fffbeb;
+  --danger:#b91c1c; --danger-bg:#fef2f2; --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+html[data-theme="dark"]{
+  --bg:#0b1120; --card:#111827; --text:#e5e7eb; --sub:#a5b4c8; --dim:#94a3b8;
+  --line:#1f2937; --line-2:#334155; --accent:#818cf8; --accent-2:#a78bfa;
+  --soft:#1e1b4b; --ok:#34d399; --ok-bg:#0b2a1f; --warn:#fbbf24; --warn-bg:#2a1f0a;
+  --danger:#f87171; --danger-bg:#2a1215; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; padding:0; background:transparent; color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14.5px; line-height:1.8; -webkit-font-smoothing:antialiased;
+}
+.page{max-width:none;margin:0;padding:0}
+p{margin:12px 0;color:var(--sub)}
+strong{color:var(--text);font-weight:700}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+p code,li code,td code{background:var(--soft);color:var(--accent);padding:1px 6px;border-radius:6px}
+
+/* 速查卡 */
+.kb-hero{
+  position:relative; overflow:hidden; margin:0 0 26px; padding:26px 28px 22px;
+  border:1px solid var(--line); border-radius:20px; background:var(--card); box-shadow:var(--shadow);
+}
+.kb-hero::before{
+  content:""; position:absolute; inset:-40% -20% auto auto; width:520px; height:320px;
+  background:radial-gradient(circle at center, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%);
+  pointer-events:none;
+}
+.kb-hero-eyebrow{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.kb-hero-eyebrow b{color:var(--accent)}
+.kb-hero-title{margin:10px 0 6px;font-size:29px;line-height:1.25;letter-spacing:-.3px}
+.kb-hero-sub{margin:0 0 18px;color:var(--sub);font-size:14px;max-width:760px}
+.kb-hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kb-card{
+  padding:14px 14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  animation:fadeUp .55s both;
+}
+.kb-card:nth-child(2){animation-delay:.06s}
+.kb-card:nth-child(3){animation-delay:.12s}
+.kb-card:nth-child(4){animation-delay:.18s}
+.kb-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.kb-card-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--accent)}
+.kb-card-tag i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.kb-card h4{margin:7px 0 6px;font-size:14.5px}
+.kb-card p{margin:0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+.kb-card .kb-kv{display:block;margin-top:8px;font-size:11.8px;color:var(--dim)}
+.kb-card svg{display:block;width:100%;height:auto;margin-top:8px}
+.kb-formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kb-formula span{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:12px;color:var(--sub)}
+.kb-formula code{padding:0;background:transparent;color:var(--accent);font-weight:700}
+.kb-hero-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.kb-hero-links a{
+  padding:5px 11px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  border-radius:999px;background:var(--soft);color:var(--accent);font-size:12.5px;
+}
+.kb-hero-links a:hover{background:var(--accent);color:#fff;text-decoration:none}
+
+/* 正文 */
+h2{
+  margin:46px 0 14px;padding:2px 0 2px 13px;font-size:23px;line-height:1.4;
+  border-left:4px solid var(--accent);scroll-margin-top:18px;
+}
+h2:first-of-type{margin-top:26px}
+h3{margin:28px 0 10px;font-size:17.5px;scroll-margin-top:18px}
+h4{margin:18px 0 8px;font-size:15px}
+ul,ol{padding-left:22px;color:var(--sub)}
+li{margin:5px 0}
+li strong{color:var(--text)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+
+/* 提示块 */
+.callout{
+  position:relative;margin:18px 0;padding:14px 16px 14px 44px;
+  border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:var(--card);
+}
+.callout::before{position:absolute;left:14px;top:11px;font-size:17px;line-height:1.4}
+.callout p{margin:0;color:var(--sub)}
+.callout.info{background:var(--soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.callout.info::before{content:"ℹ"}
+.callout.tip{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.callout.tip::before{content:"✅"}
+.callout.warning{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.callout.warning::before{content:"⚠";color:var(--warn);animation:softPulse 2.6s ease-in-out infinite}
+.callout.danger{background:var(--danger-bg);border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+.callout.danger::before{content:"⛔"}
+
+/* 表格 */
+.table-wrap{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);color:var(--sub);font-weight:700;white-space:nowrap}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+tbody tr:hover td{background:var(--soft)}
+tbody tr:last-child td{border-bottom:0}
+
+/* 代码与图 */
+pre.code{
+  margin:16px 0;padding:15px 17px;border-radius:12px;overflow:auto;
+  background:#0f172a;color:#e2e8f0;font-size:12.8px;line-height:1.7;
+  box-shadow:inset 0 0 0 1px rgba(148,163,184,.14);
+}
+pre.code code{background:transparent;color:inherit;padding:0}
+pre.code::before{
+  content:attr(data-lang);display:block;margin:-4px 0 8px;font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;
+}
+.mmd{display:flex;justify-content:center;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:auto}
+.mmd svg{max-width:100%;height:auto}
+.page{counter-reset:fig}
+.mmd{position:relative;counter-increment:fig}
+.mmd::after{
+  content:"图 " counter(fig);position:absolute;right:10px;bottom:5px;
+  font-size:10px;letter-spacing:.1em;color:var(--dim);opacity:.75;pointer-events:none;
+}
+blockquote.note{
+  margin:16px 0;padding:12px 16px;border-left:4px solid var(--accent);border-radius:10px;
+  background:var(--soft);color:var(--sub);
+}
+blockquote.note p{margin:0}
+
+/* 行内提示 */
+.inline-hint{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:16px 0 6px;padding:10px 14px;
+  border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;
+  background:color-mix(in srgb,var(--soft) 65%,transparent);color:var(--sub);font-size:13px;
+}
+.link-label{color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.link-label:hover{color:var(--accent-2)}
+
+/* 右上工具条 */
+.doc-tools{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin:-4px 0 16px}
+.tool-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 12px;
+  border:1px solid var(--line-2);border-radius:999px;background:color-mix(in srgb,var(--card) 86%,transparent);
+  backdrop-filter:blur(8px);color:var(--sub);font-size:12.5px;font-weight:600;cursor:pointer;
+  box-shadow:0 2px 8px rgba(15,23,42,.06);transition:all .18s ease;user-select:none;
+}
+.tool-btn:hover{color:var(--accent);border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.tool-top{width:30px;padding:0}
+
+/* 浮层 */
+.panel-toggle{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+.panel{display:none;position:fixed;inset:0;z-index:90;padding:26px}
+.panel-toggle:checked + .panel{display:flex;align-items:center;justify-content:center}
+.panel-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(3px);cursor:pointer}
+.panel-card{
+  position:relative;z-index:1;display:flex;flex-direction:column;
+  width:min(880px,94vw);max-height:82vh;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 30px 70px rgba(2,6,23,.35);animation:pop .2s ease-out both;
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:750;font-size:15px}
+.panel-x{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--sub);font-size:18px;cursor:pointer}
+.panel-x:hover{background:var(--danger-bg);color:var(--danger)}
+.panel-body{overflow:auto;padding:4px 18px 20px}
+.panel-body .table-wrap{max-height:none}
+.panel-body h2,.panel-body h3{display:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes softPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .kb-hero-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:20px 18px}
+  .page{padding:0}
+  .kb-hero-title{font-size:24px}
+}
+@media (max-width:560px){
+  .kb-hero-grid{grid-template-columns:1fr}
+  .doc-tools{top:8px;right:8px}
+  .tool-btn{min-height:28px;padding:3px 9px;font-size:11.8px}
+  .panel{padding:12px}
+  .panel-card{max-height:88vh}
+}
+@media print{
+  .doc-tools,.panel,.after{display:none!important}
+  body{background:#fff}
+}
+
+/* ---------- 视觉增强：动态头图、滚动入场、悬浮反馈 ---------- */
+.kb-hero{position:relative;overflow:hidden}
+.kb-hero::after{
+  content:"";position:absolute;right:-90px;top:-140px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 15%,transparent),transparent 66%);
+  animation:breathe 9s ease-in-out infinite;pointer-events:none;
+}
+.hero-art{
+  position:absolute;right:26px;top:12px;width:320px;max-width:36%;pointer-events:none;opacity:.96;
+  animation:floaty 7s ease-in-out infinite;z-index:1;
+}
+.hero-art svg{width:100%;height:auto;overflow:visible}
+.kb-hero-title,.kb-hero-sub{max-width:calc(100% - 350px)}
+.kb-hero-title{
+  background:linear-gradient(110deg,var(--text) 0%,var(--text) 45%,var(--accent) 105%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lines path{stroke-dasharray:96;stroke-dashoffset:96;animation:drawLine .9s ease forwards}
+.hero-lines path:nth-child(2){animation-delay:.08s}
+.hero-lines path:nth-child(3){animation-delay:.16s}
+.hero-lines path:nth-child(4){animation-delay:.22s}
+.hero-lines path:nth-child(5){animation-delay:.28s}
+.hero-lines path:nth-child(6){animation-delay:.34s}
+.hero-nodes circle{
+  fill:#eef2ff;stroke:#6366f1;stroke-width:1.6;
+  transform-box:fill-box;transform-origin:center;
+  animation:nodePop .55s cubic-bezier(.2,.8,.3,1.25) backwards;
+}
+.hero-nodes circle:nth-child(1){fill:url(#hgRoot);animation-delay:.05s}
+.hero-nodes circle:nth-child(2){animation-delay:.18s}
+.hero-nodes circle:nth-child(3){animation-delay:.24s}
+.hero-nodes circle:nth-child(4){fill:url(#hgLeaf);stroke:#d97706;animation-delay:.34s}
+.hero-nodes circle:nth-child(5){fill:url(#hgLeaf);stroke:#d97706;animation-delay:.4s}
+.hero-nodes circle:nth-child(6){fill:url(#hgLeaf);stroke:#d97706;animation-delay:.46s}
+.hero-nodes circle:nth-child(7){fill:url(#hgLeaf);stroke:#d97706;animation-delay:.52s}
+.hero-labels text{fill:#312e81;animation:fadeIn .6s .5s both}
+.hero-chips rect{fill:var(--card);stroke:var(--line-2);filter:drop-shadow(0 3px 8px rgba(15,23,42,.12))}
+.hero-chips text{fill:var(--accent)}
+.hero-chips g{animation:chipIn .5s .9s both}
+.kb-card svg.kb-mini{transition:transform .35s ease}
+.kb-card:hover svg.kb-mini{transform:translateY(-2px) scale(1.02)}
+.mmd{transition:transform .28s ease,box-shadow .28s ease}
+.mmd:hover{transform:translateY(-2px);box-shadow:0 12px 28px color-mix(in srgb,var(--accent) 14%,transparent)}
+.table-wrap{transition:box-shadow .28s ease}
+.table-wrap:hover{box-shadow:0 10px 26px rgba(15,23,42,.08)}
+.panel-backdrop{animation:fadeIn .22s ease both}
+h2{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 62%);
+  border-radius:0 10px 10px 0;
+  padding:6px 0 6px 14px;
+}
+@supports (animation-timeline: view()){
+  .page > h2,.page .callout,.page .mmd,.page .table-wrap,.page pre.code{
+    animation:revealUp linear both;
+    animation-timeline:view();
+    animation-range:entry 0% cover 30%;
+  }
+}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes nodePop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes chipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes breathe{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes revealUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.kb-hero{
+  background:
+    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1.7px) 0 0/22px 22px,
+    radial-gradient(900px 240px at 0% -10%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),
+    var(--bg-sub);
+}
+h2::before{
+  content:"";display:inline-block;width:9px;height:9px;margin-right:10px;vertical-align:middle;
+  border-radius:2px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  transform:rotate(45deg);
+}
+.kb-card{position:relative}
+.kb-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;
+  background:linear-gradient(135deg,var(--accent),transparent 45%,var(--accent-2));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  transition:opacity .3s ease;
+}
+.kb-card:hover::after{opacity:1}
+.kb-hero-links a{position:relative;overflow:hidden}
+.kb-hero-links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;transform:scaleX(0);
+  transform-origin:left;background:currentColor;transition:transform .25s ease;
+}
+.kb-hero-links a:hover::after{transform:scaleX(1)}
+@media (max-width:1100px){
+  .hero-art{display:none}
+  .kb-hero-title,.kb-hero-sub{max-width:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-art,.kb-hero::after,.hero-lines path,.hero-nodes circle,.hero-labels text,.hero-chips g{animation:none!important}
+  .page > h2,.page .callout,.page .mmd,.page .table-wrap,.page pre.code{animation:none!important}
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="kb-panel-guide" class="panel-toggle">
+<div class="panel">
+  <label class="panel-backdrop" for="kb-panel-guide" aria-label="关闭"></label>
+  <div class="panel-card" role="dialog" aria-modal="true" aria-label="阅读导览">
+    <div class="panel-head"><span>阅读导览</span><label class="panel-x" for="kb-panel-guide">×</label></div>
+    <div class="panel-body"><div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>你想解决的问题</th>
+  <th>建议阅读顺序</th>
+  <th>一句话抓手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>分不清满 / 完美 / 完全二叉树</td>
+  <td>一 → 二 → 三</td>
+  <td>先看“形状三兄弟”的定义差在哪</td>
+</tr>
+<tr>
+  <td>BST 为什么会退化</td>
+  <td>四 → 五</td>
+  <td>有序插入会退化成链表</td>
+</tr>
+<tr>
+  <td>AVL 怎么转、转到哪</td>
+  <td>五</td>
+  <td>LL 右旋、RR 左旋、LR / RL 双旋</td>
+</tr>
+<tr>
+  <td>红黑树怎么变色和旋转</td>
+  <td>六</td>
+  <td>新节点染红，先看叔叔颜色</td>
+</tr>
+<tr>
+  <td>堆的上浮、下沉、建堆</td>
+  <td>七</td>
+  <td>完全二叉树 + 父子堆序</td>
+</tr>
+<tr>
+  <td>面试前快速过一遍</td>
+  <td>十三 → 十四</td>
+  <td>速记结论 + 面试题索引</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout info">
+<p><strong>阅读约定</strong>：本文统一用“边数”定义深度和高度（根的高度为 0）。如果教材按节点数计数，数值会相差 1；答题时先说明采用哪种口径。</p>
+</div></div>
+  </div>
+</div>
+<input type="checkbox" id="kb-panel-index" class="panel-toggle">
+<div class="panel">
+  <label class="panel-backdrop" for="kb-panel-index" aria-label="关闭"></label>
+  <div class="panel-card" role="dialog" aria-modal="true" aria-label="面试题索引">
+    <div class="panel-head"><span>面试题索引</span><label class="panel-x" for="kb-panel-index">×</label></div>
+    <div class="panel-body"><p>题目只保留一句话，不展开答案；重点看“考的是哪部分知识点”。</p>
+<div class="callout info">
+<p><strong>索引用法</strong>：先在表中找到题目对应的知识点和章节，再回正文复习那一节。表的价值是暴露覆盖缺口，不是背题。</p>
+</div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>面试题（简写）</th>
+  <th>考察知识点</th>
+  <th>对应章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>二叉树的最大深度</td>
+  <td>递归/DFS、树高定义</td>
+  <td>三、五</td>
+</tr>
+<tr>
+  <td>二叉树的最小深度</td>
+  <td>叶子定义、边界处理</td>
+  <td>三、十一</td>
+</tr>
+<tr>
+  <td>对称二叉树</td>
+  <td>递归双指针、镜像</td>
+  <td>三、十二</td>
+</tr>
+<tr>
+  <td>翻转二叉树</td>
+  <td>递归、左右指针交换</td>
+  <td>三、十二</td>
+</tr>
+<tr>
+  <td>二叉树的层序遍历</td>
+  <td>BFS 队列、按层处理</td>
+  <td>十一</td>
+</tr>
+<tr>
+  <td>锯齿形层序遍历</td>
+  <td>BFS + 方向控制</td>
+  <td>十一、十二</td>
+</tr>
+<tr>
+  <td>二叉树的右视图</td>
+  <td>层序/DFS + 深度</td>
+  <td>十一、十二</td>
+</tr>
+<tr>
+  <td>二叉树的最大宽度</td>
+  <td>层序编号、空节点占位</td>
+  <td>十一、十二</td>
+</tr>
+<tr>
+  <td>路径总和 I/II</td>
+  <td>DFS 回溯、路径记录</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>二叉树的最大路径和</td>
+  <td>后序、树形 DP、全局答案</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>二叉树的直径</td>
+  <td>高度 + 全局最长路径</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>二叉树的最近公共祖先</td>
+  <td>后序、祖先判定</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>BST 的最近公共祖先</td>
+  <td>BST 有序性、区间收缩</td>
+  <td>四、十二</td>
+</tr>
+<tr>
+  <td>从前序与中序构造二叉树</td>
+  <td>区间划分、递归</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>从中序与后序构造二叉树</td>
+  <td>区间划分、递归</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>验证二叉搜索树</td>
+  <td>上下界/中序有序</td>
+  <td>四</td>
+</tr>
+<tr>
+  <td>BST 第 k 小元素</td>
+  <td>中序、计数</td>
+  <td>四、十二</td>
+</tr>
+<tr>
+  <td>BST 插入与删除</td>
+  <td>BST 规则、后继替换</td>
+  <td>四</td>
+</tr>
+<tr>
+  <td>二叉树的序列化与反序列化</td>
+  <td>前序/层序、空节点标记</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>完全二叉树的节点个数</td>
+  <td>满树公式、二分</td>
+  <td>三、十二</td>
+</tr>
+<tr>
+  <td>判断平衡二叉树</td>
+  <td>高度差、后序</td>
+  <td>五</td>
+</tr>
+<tr>
+  <td>判断完全二叉树</td>
+  <td>层序、空节点规则</td>
+  <td>三</td>
+</tr>
+<tr>
+  <td>合并二叉树</td>
+  <td>递归、空节点处理</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>另一棵树的子树</td>
+  <td>递归/序列化 + 匹配</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>二叉树展开为链表</td>
+  <td>前序、指针重排</td>
+  <td>十一、十二</td>
+</tr>
+<tr>
+  <td>Morris 遍历</td>
+  <td>线索化、O(1) 空间</td>
+  <td>八、十二</td>
+</tr>
+<tr>
+  <td>二叉树的中序迭代遍历</td>
+  <td>显式栈</td>
+  <td>十一、十二</td>
+</tr>
+<tr>
+  <td>AVL 插入后的旋转</td>
+  <td>BF、LL/RR/LR/RL</td>
+  <td>五</td>
+</tr>
+<tr>
+  <td>红黑树的五条性质</td>
+  <td>颜色约束、黑高</td>
+  <td>六</td>
+</tr>
+<tr>
+  <td>红黑树插入如何修复</td>
+  <td>叔红染色、LL/RR/LR/RL</td>
+  <td>六</td>
+</tr>
+<tr>
+  <td>为什么 MySQL 索引用 B+ 树</td>
+  <td>磁盘 IO、树高、范围查询</td>
+  <td>六、九</td>
+</tr>
+<tr>
+  <td>Top K 问题</td>
+  <td>堆、大小根堆选择</td>
+  <td>七</td>
+</tr>
+<tr>
+  <td>数据流的中位数</td>
+  <td>大根堆 + 小根堆</td>
+  <td>七</td>
+</tr>
+<tr>
+  <td>堆排序</td>
+  <td>建堆、下沉、O(n log n)</td>
+  <td>七</td>
+</tr>
+<tr>
+  <td>哈夫曼编码</td>
+  <td>WPL、前缀码</td>
+  <td>八</td>
+</tr>
+<tr>
+  <td>线索二叉树的作用</td>
+  <td>空指针复用、前驱后继</td>
+  <td>八</td>
+</tr>
+<tr>
+  <td>完全二叉树的数组下标</td>
+  <td>2i+1 / 2i+2</td>
+  <td>三、七</td>
+</tr>
+<tr>
+  <td>二叉搜索树迭代器</td>
+  <td>中序、栈</td>
+  <td>四、十二</td>
+</tr>
+<tr>
+  <td>打家劫舍 III</td>
+  <td>树形 DP、选/不选</td>
+  <td>十二</td>
+</tr>
+<tr>
+  <td>监控二叉树</td>
+  <td>状态 DP/贪心</td>
+  <td>十二</td>
+</tr>
+</tbody>
+</table></div></div>
+  </div>
+</div>
+
+<main class="page" id="top">
+<section class="kb-hero">
+  <div class="kb-hero-eyebrow"><b>BINARY TREE</b><span>·</span><span>一页速查</span></div>
+  <div class="kb-hero-title">二叉树类型速查卡</div>
+  <p class="kb-hero-sub">先按“形状 / 有序 / 平衡 / 用途”四条线把类型分清，再看下方的完整推导、旋转过程和代码。</p>
+
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 320 180" role="presentation">
+      <defs>
+        <linearGradient id="hgRoot" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c7d2fe"/><stop offset="1" stop-color="#818cf8"/>
+        </linearGradient>
+        <linearGradient id="hgLeaf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/>
+        </linearGradient>
+      </defs>
+      <g class="hero-lines" fill="none" stroke="#818cf8" stroke-width="1.6" opacity=".5">
+        <path d="M160 30 L105 84"/><path d="M160 30 L215 84"/>
+        <path d="M105 84 L70 140"/><path d="M105 84 L140 140"/>
+        <path d="M215 84 L180 140"/><path d="M215 84 L250 140"/>
+      </g>
+      <g class="hero-nodes">
+        <circle cx="160" cy="30" r="19"/>
+        <circle cx="105" cy="84" r="15"/><circle cx="215" cy="84" r="15"/>
+        <circle cx="70" cy="140" r="12"/><circle cx="140" cy="140" r="12"/>
+        <circle cx="180" cy="140" r="12"/><circle cx="250" cy="140" r="12"/>
+      </g>
+      <g class="hero-labels" text-anchor="middle" font-size="11" font-weight="700">
+        <text x="160" y="34">8</text><text x="105" y="88">4</text><text x="215" y="88">12</text>
+        <text x="70" y="144">2</text><text x="140" y="144">6</text><text x="180" y="144">10</text><text x="250" y="144">14</text>
+      </g>
+      <g class="hero-chips" text-anchor="middle" font-size="10.5" font-weight="700">
+        <g transform="translate(212,4)"><rect width="84" height="24" rx="12"/><text x="42" y="16">O(log n)</text></g>
+        <g transform="translate(18,100)"><rect width="66" height="22" rx="11"/><text x="33" y="15">BST</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="kb-hero-grid">
+    <article class="kb-card">
+      <span class="kb-card-tag"><i></i>按形状</span>
+      <h4>满 / 完美 / 完全</h4>
+      <p>full 看“0 或 2 个孩子”；perfect 看“每层都满”；complete 看“最后一层靠左连续”。</p>
+      <span class="kb-kv"><code>n₀ = n₂ + 1</code>完美树节点 <code>2^h − 1</code></span>
+      <svg class="kb-mini" viewBox="0 0 220 118" role="img" aria-label="完美二叉树：三层七个节点">
+        <line x1="110" y1="20" x2="62" y2="58"/><line x1="110" y1="20" x2="158" y2="58"/>
+        <line x1="62" y1="58" x2="38" y2="96"/><line x1="62" y1="58" x2="86" y2="96"/>
+        <line x1="158" y1="58" x2="134" y2="96"/><line x1="158" y1="58" x2="182" y2="96"/>
+        <g fill="#eef2ff" stroke="#6366f1" stroke-width="1.6">
+          <circle cx="110" cy="20" r="13"/><circle cx="62" cy="58" r="13"/><circle cx="158" cy="58" r="13"/>
+          <circle cx="38" cy="96" r="13"/><circle cx="86" cy="96" r="13"/><circle cx="134" cy="96" r="13"/><circle cx="182" cy="96" r="13"/>
+        </g>
+        <g fill="#3730a3" font-size="11" font-weight="700" text-anchor="middle">
+          <text x="110" y="24">1</text><text x="62" y="62">2</text><text x="158" y="62">3</text>
+          <text x="38" y="100">4</text><text x="86" y="100">5</text><text x="134" y="100">6</text><text x="182" y="100">7</text>
+        </g>
+      </svg>
+    </article>
+
+    <article class="kb-card">
+      <span class="kb-card-tag"><i></i>按值关系</span>
+      <h4>二叉搜索树 BST</h4>
+      <p>左子树全小于根、右子树全大于根；中序严格递增，但有序插入会退化成链表。</p>
+      <span class="kb-kv">平均 <code>O(log n)</code>，最坏 <code>O(n)</code></span>
+      <svg class="kb-mini" viewBox="0 0 220 118" role="img" aria-label="二叉搜索树：根 8">
+        <line x1="110" y1="20" x2="62" y2="58"/><line x1="110" y1="20" x2="158" y2="58"/>
+        <line x1="62" y1="58" x2="38" y2="96"/><line x1="62" y1="58" x2="86" y2="96"/>
+        <line x1="158" y1="58" x2="134" y2="96"/><line x1="158" y1="58" x2="182" y2="96"/>
+        <g fill="#eef2ff" stroke="#6366f1" stroke-width="1.6">
+          <circle cx="110" cy="20" r="13"/><circle cx="62" cy="58" r="13"/><circle cx="158" cy="58" r="13"/>
+          <circle cx="38" cy="96" r="13"/><circle cx="86" cy="96" r="13"/><circle cx="134" cy="96" r="13"/><circle cx="182" cy="96" r="13"/>
+        </g>
+        <g fill="#3730a3" font-size="11" font-weight="700" text-anchor="middle">
+          <text x="110" y="24">8</text><text x="62" y="62">4</text><text x="158" y="62">12</text>
+          <text x="38" y="100">2</text><text x="86" y="100">6</text><text x="134" y="100">10</text><text x="182" y="100">14</text>
+        </g>
+      </svg>
+    </article>
+
+    <article class="kb-card">
+      <span class="kb-card-tag"><i></i>按平衡</span>
+      <h4>AVL 与红黑树</h4>
+      <p>AVL 要求高度差 ≤ 1，查询更快；红黑树用颜色约束近似平衡，更新旋转更少。</p>
+      <span class="kb-kv"><code>AVL: |BF| ≤ 1</code>红黑树: 黑高相等</span>
+      <svg class="kb-mini" viewBox="0 0 220 118" role="img" aria-label="红黑树：黑色根，红色子节点">
+        <line x1="110" y1="20" x2="62" y2="58"/><line x1="110" y1="20" x2="158" y2="58"/>
+        <line x1="62" y1="58" x2="38" y2="96"/><line x1="62" y1="58" x2="86" y2="96"/>
+        <line x1="158" y1="58" x2="134" y2="96"/><line x1="158" y1="58" x2="182" y2="96"/>
+        <g stroke-width="1.6">
+          <circle cx="110" cy="20" r="13" fill="#1f2937" stroke="#111827"/>
+          <circle cx="62" cy="58" r="13" fill="#fee2e2" stroke="#ef4444"/>
+          <circle cx="158" cy="58" r="13" fill="#fee2e2" stroke="#ef4444"/>
+          <circle cx="38" cy="96" r="13" fill="#1f2937" stroke="#111827"/>
+          <circle cx="86" cy="96" r="13" fill="#1f2937" stroke="#111827"/>
+          <circle cx="134" cy="96" r="13" fill="#1f2937" stroke="#111827"/>
+          <circle cx="182" cy="96" r="13" fill="#1f2937" stroke="#111827"/>
+        </g>
+        <g font-size="11" font-weight="700" text-anchor="middle">
+          <text x="110" y="24" fill="#fff">8</text>
+          <text x="62" y="62" fill="#b91c1c">4</text><text x="158" y="62" fill="#b91c1c">12</text>
+          <text x="38" y="100" fill="#fff">2</text><text x="86" y="100" fill="#fff">6</text>
+          <text x="134" y="100" fill="#fff">10</text><text x="182" y="100" fill="#fff">14</text>
+        </g>
+      </svg>
+    </article>
+
+    <article class="kb-card">
+      <span class="kb-card-tag"><i></i>按用途</span>
+      <h4>堆与特殊树</h4>
+      <p>堆 = 完全二叉树 + 父子堆序，用数组存；线索树复用空指针，哈夫曼树求最小 WPL。</p>
+      <span class="kb-kv">取顶 <code>O(1)</code>，增删 <code>O(log n)</code>，建堆 <code>O(n)</code></span>
+      <svg class="kb-mini" viewBox="0 0 220 118" role="img" aria-label="小根堆：根 1，子 3/5">
+        <line x1="110" y1="20" x2="62" y2="58"/><line x1="110" y1="20" x2="158" y2="58"/>
+        <line x1="62" y1="58" x2="38" y2="96"/><line x1="62" y1="58" x2="86" y2="96"/>
+        <line x1="158" y1="58" x2="134" y2="96"/>
+        <g fill="#dcfce7" stroke="#16a34a" stroke-width="1.6">
+          <circle cx="110" cy="20" r="13"/><circle cx="62" cy="58" r="13"/><circle cx="158" cy="58" r="13"/>
+          <circle cx="38" cy="96" r="13"/><circle cx="86" cy="96" r="13"/><circle cx="134" cy="96" r="13"/>
+        </g>
+        <g fill="#14532d" font-size="11" font-weight="700" text-anchor="middle">
+          <text x="110" y="24">1</text><text x="62" y="62">3</text><text x="158" y="62">5</text>
+          <text x="38" y="100">7</text><text x="86" y="100">9</text><text x="134" y="100">8</text>
+        </g>
+      </svg>
+    </article>
+  </div>
+
+  <div class="kb-formula">
+    <span>下标：<code>left = 2i+1</code></span>
+    <span>父：<code>parent = ⌊(i−1)/2⌋</code></span>
+    <span>AVL：<code>BF = h左 − h右 ∈ {−1,0,1}</code></span>
+    <span>红黑树：<code>最长 ≤ 2 × 最短</code></span>
+    <span>满树：<code>n₀ = n₂ + 1</code></span>
+  </div>
+
+  <div class="kb-hero-links">
+    <a href="#/doc/二叉树类型图文详解#三按形状区分" target="_top">形状分类</a>
+    <a href="#/doc/二叉树类型图文详解#四二叉搜索树" target="_top">BST</a>
+    <a href="#/doc/二叉树类型图文详解#五平衡二叉树与-AVL-树" target="_top">AVL 旋转</a>
+    <a href="#/doc/二叉树类型图文详解#六红黑树Red-Black-Tree" target="_top">红黑树修复</a>
+    <a href="#/doc/二叉树类型图文详解#七堆Heap" target="_top">堆上浮 / 下沉</a>
+    <a href="#/doc/二叉树类型图文详解#十二知识点全景扩展" target="_top">知识点全景</a>
+    <a href="#/doc/二叉树类型图文详解#十四面试题索引按知识点" target="_top">面试题索引</a>
+  </div>
+</section>
+
+<div class="doc-tools">
+  <label class="tool-btn" for="kb-panel-guide">阅读导览</label>
+  <label class="tool-btn" for="kb-panel-index">面试索引</label>
+  <a class="tool-btn tool-top" href="#top" aria-label="回到顶部">↑</a>
+</div>
+
+<p>二叉树是每个节点最多有两个子节点的树。类型名字很多，容易混：有的按“形状”分类，有的按“节点值的大小关系”分类，有的按“平衡策略”分类，还有的按“用途/存储方式”分类。本文用图示逐一说明，并对 AVL、红黑树、堆这些高频结构给出插入、查询、旋转/调整的完整过程和代码模板。</p>
+<blockquote class="note">
+<p>说明：中文教材里“满二叉树”有时指英文的 <em>perfect binary tree</em>，而英文 <em>full binary tree</em> 指每个非叶节点都有两个子节点。面试时先确认对方采用哪套定义，再回答。</p>
+</blockquote>
+<div class="inline-hint">不确定从哪读起？点右上角 <label class="link-label" for="kb-panel-guide">阅读导览</label>，按问题查阅读顺序。</div>
+<h2 id="一基础术语与性质">一、基础术语与性质</h2>
+<pre class="mermaid">graph TD
+  A[&quot;A 根节点&quot;] --&gt; B[&quot;B&quot;]
+  A --&gt; C[&quot;C&quot;]
+  B --&gt; D[&quot;D 叶子&quot;]
+  B --&gt; E[&quot;E 叶子&quot;]
+  C --&gt; F[&quot;F 只有左孩子&quot;]
+</pre>
+<ul>
+<li><strong>根节点</strong>：没有父节点的节点。</li>
+<li><strong>叶子节点</strong>：没有子节点的节点（度为 0）。</li>
+<li><strong>节点的度</strong>：节点的子节点个数，二叉树中只能是 0、1、2。</li>
+<li><strong>层次</strong>：根为第 1 层，向下递增。</li>
+<li><strong>深度</strong>：从根到某节点的边数；根深度为 0（有的教材按节点数算，根为 1）。</li>
+<li><strong>高度</strong>：从某节点到最远叶子的边数；树的高度通常指根的高度。</li>
+</ul>
+<p>常用性质：</p>
+<ol>
+<li>第 <code>i</code> 层最多有 <code>2^(i-1)</code> 个节点。</li>
+<li>高度为 <code>h</code> 的二叉树最多有 <code>2^h - 1</code> 个节点。</li>
+<li>叶子数 <code>n0</code>、度为 2 的节点数 <code>n2</code> 满足 <code>n0 = n2 + 1</code>。</li>
+<li>完全二叉树按层编号（从 1 开始），节点 <code>i</code> 的左孩子是 <code>2i</code>，右孩子是 <code>2i+1</code>，父节点是 <code>⌊i/2⌋</code>。</li>
+</ol>
+<h2 id="二分类总览">二、分类总览</h2>
+<pre class="mermaid">graph LR
+  R[&quot;二叉树&quot;] --&gt; S[&quot;按形状&quot;]
+  R --&gt; O[&quot;按值关系&quot;]
+  R --&gt; B[&quot;按平衡策略&quot;]
+  R --&gt; U[&quot;按用途/存储&quot;]
+  S --&gt; S1[&quot;普通二叉树&quot;]
+  S --&gt; S2[&quot;满二叉树 full&quot;]
+  S --&gt; S3[&quot;完美二叉树 perfect&quot;]
+  S --&gt; S4[&quot;完全二叉树 complete&quot;]
+  S --&gt; S5[&quot;斜树&quot;]
+  O --&gt; O1[&quot;二叉搜索树 BST&quot;]
+  B --&gt; B1[&quot;AVL 树&quot;]
+  B --&gt; B2[&quot;红黑树&quot;]
+  B --&gt; B3[&quot;Treap / Splay / 替罪羊树&quot;]
+  U --&gt; U1[&quot;堆&quot;]
+  U --&gt; U2[&quot;线索二叉树&quot;]
+  U --&gt; U3[&quot;哈夫曼树&quot;]
+  classDef root fill:#f8fafc,stroke:#64748b,color:#334155,stroke-width:2px
+  classDef shape fill:#eef2ff,stroke:#6366f1,color:#312e81
+  classDef ord fill:#fae8ff,stroke:#a855f7,color:#581c87
+  classDef bal fill:#ffedd5,stroke:#f97316,color:#7c2d12
+  classDef use fill:#dcfce7,stroke:#16a34a,color:#14532d
+  class R root
+  class S,S1,S2,S3,S4,S5 shape
+  class O,O1 ord
+  class B,B1,B2,B3 bal
+  class U,U1,U2,U3 use
+</pre>
+<h2 id="三按形状区分">三、按形状区分</h2>
+<h3 id="31-普通二叉树">3.1 普通二叉树</h3>
+<p>只要每个节点最多两个孩子就是普通二叉树，不要求左右子树高度、节点数量或大小关系。</p>
+<pre class="mermaid">graph TD
+  A[&quot;A&quot;] --&gt; B[&quot;B&quot;]
+  A --&gt; C[&quot;C&quot;]
+  B --&gt; D[&quot;D&quot;]
+  C --&gt; E[&quot;E&quot;]
+  C --&gt; F[&quot;F&quot;]
+</pre>
+<p>上图中 A 有两个孩子，B 只有一个左孩子，D、E、F 是叶子，结构完全合法。</p>
+<h3 id="32-满二叉树Full-Binary-Tree">3.2 满二叉树（Full Binary Tree）</h3>
+<p>定义：每个节点要么是叶子（0 个孩子），要么恰有 2 个孩子；<strong>不允许出现只有一个孩子的节点</strong>。</p>
+<pre class="mermaid">graph TD
+  A[&quot;A&quot;] --&gt; B[&quot;B&quot;]
+  A --&gt; C[&quot;C&quot;]
+  B --&gt; D[&quot;D 叶&quot;]
+  B --&gt; E[&quot;E 叶&quot;]
+</pre>
+<ul>
+<li>B 有两个孩子，A 有两个孩子，C、D、E 是叶子。</li>
+<li>满二叉树不要求所有叶子在同一层，这一点最容易和“完美二叉树”混淆。</li>
+<li>满二叉树的叶子数 = 内部节点数 + 1。</li>
+</ul>
+<h3 id="33-完美二叉树Perfect-Binary-Tree">3.3 完美二叉树（Perfect Binary Tree）</h3>
+<p>定义：所有内部节点都有两个子节点，并且所有叶子都在同一层。</p>
+<p>国内很多教材把这种树直接叫“满二叉树”，英文为 perfect binary tree；英文的 full binary tree 才是上面的 0/2 定义。</p>
+<pre class="mermaid">graph TD
+  A[&quot;1&quot;] --&gt; B[&quot;2&quot;]
+  A --&gt; C[&quot;3&quot;]
+  B --&gt; D[&quot;4&quot;]
+  B --&gt; E[&quot;5&quot;]
+  C --&gt; F[&quot;6&quot;]
+  C --&gt; G[&quot;7&quot;]
+</pre>
+<p>性质：</p>
+<ul>
+<li>高度为 <code>h</code>（根到叶子边数，根 1 层）时，节点总数固定为 <code>2^h - 1</code>；</li>
+<li>第 <code>i</code> 层节点数为 <code>2^(i-1)</code>；</li>
+<li>叶子全部在第 <code>h</code> 层，叶子数为 <code>2^(h-1)</code>。</li>
+</ul>
+<h3 id="34-完全二叉树Complete-Binary-Tree">3.4 完全二叉树（Complete Binary Tree）</h3>
+<p>定义：除最后一层外，其余层都填满；最后一层的节点从左到右连续排列，中间不能有空缺。</p>
+<pre class="mermaid">graph TD
+  A[&quot;1&quot;] --&gt; B[&quot;2&quot;]
+  A --&gt; C[&quot;3&quot;]
+  B --&gt; D[&quot;4&quot;]
+  B --&gt; E[&quot;5&quot;]
+  C --&gt; F[&quot;6&quot;]
+</pre>
+<ul>
+<li>上图有 6 个节点，最后一层只有 4、5、6 且靠左连续，是完全二叉树。</li>
+<li>如果 6 号节点换成“只有右孩子”，就不再是完全二叉树。</li>
+<li>完全二叉树最适合顺序存储：数组下标从 1 开始时，父子关系是 <code>2i</code>、<code>2i+1</code>，不需要额外指针。</li>
+<li><strong>堆</strong>就是“完全二叉树 + 堆序性质”，所以堆能用数组高效实现。</li>
+</ul>
+<p>高度与节点数的关系：节点数为 <code>n</code> 的完全二叉树高度为 <code>⌊log₂n⌋ + 1</code>（按层数计）。</p>
+<h3 id="35-斜树Skewed-Tree">3.5 斜树（Skewed Tree）</h3>
+<p>所有节点都只有左孩子，叫左斜树；都只有右孩子，叫右斜树。</p>
+<pre class="mermaid">graph TD
+  A[&quot;1&quot;] --&gt; B[&quot;2&quot;]
+  B --&gt; C[&quot;3&quot;]
+  C --&gt; D[&quot;4&quot;]
+  D --&gt; E[&quot;5&quot;]
+</pre>
+<p>斜树退化成链表，查找、插入、删除都变成 <code>O(n)</code>。它说明“二叉树”本身不保证高效，必须配合平衡或有序约束。</p>
+<h2 id="四二叉搜索树">四、二叉搜索树</h2>
+<p>定义：对任意节点，左子树所有节点值都小于它，右子树所有节点值都大于它（重复值的处理需事先约定）。</p>
+<pre class="mermaid">graph TD
+  A[&quot;8&quot;] --&gt; B[&quot;4&quot;]
+  A --&gt; C[&quot;12&quot;]
+  B --&gt; D[&quot;2&quot;]
+  B --&gt; E[&quot;6&quot;]
+  C --&gt; F[&quot;10&quot;]
+  C --&gt; G[&quot;14&quot;]
+</pre>
+<p>中序遍历：2, 4, 6, 8, 10, 12, 14，严格递增。</p>
+<h3 id="41-查找">4.1 查找</h3>
+<p>以查找 10 为例：</p>
+<ol>
+<li>10 &gt; 8，进入右子树，当前 12；</li>
+<li>10 &lt; 12，进入左子树，当前 10；</li>
+<li>命中，返回。</li>
+</ol>
+<p>比较次数等于从根到目标节点的路径长度。平衡时 <code>O(log n)</code>；如果树退化成斜树，最坏 <code>O(n)</code>。</p>
+<pre class="code" data-lang="java"><code>boolean search(TreeNode root, int target) {
+    TreeNode cur = root;
+    while (cur != null) {
+        if (target == cur.val) return true;
+        cur = target &lt; cur.val ? cur.left : cur.right;
+    }
+    return false;
+}
+</code></pre>
+<h3 id="42-插入">4.2 插入</h3>
+<p>插入总是发生在叶子位置：按 BST 规则一路比较，遇到空指针就挂上新节点。插入 5 的路径是 8 → 4 → 6 → 5（左孩子）。</p>
+<h3 id="43-删除">4.3 删除</h3>
+<p>分三种情况：</p>
+<ol>
+<li>叶子节点：直接删除；</li>
+<li>只有一个孩子：用孩子顶替；</li>
+<li>有两个孩子：用中序后继（右子树最小值）或中序前驱替换值，再删除那个后继/前驱节点。</li>
+</ol>
+<p>BST 的查找、插入、删除平均 <code>O(log n)</code>，最坏 <code>O(n)</code>。工程中为了避免退化，会使用 AVL 或红黑树。</p>
+<h2 id="五平衡二叉树与-AVL-树">五、平衡二叉树与 AVL 树</h2>
+<p>“平衡二叉树”通常指<strong>任意节点左右子树高度差不超过 1</strong> 的二叉树；AVL 树是最早、最严格的一种自平衡二叉搜索树。</p>
+<p>平衡因子：<code>BF = 左子树高度 - 右子树高度</code>，AVL 要求每个节点 <code>BF ∈ {-1, 0, 1}</code>。</p>
+<h3 id="51-查询">5.1 查询</h3>
+<p>AVL 的查找与 BST 完全相同：小往左、大往右。因为树高被限制在 <code>O(log n)</code>，所以查找一定是 <code>O(log n)</code>。</p>
+<pre class="mermaid">graph TD
+  A[&quot;20&quot;] --&gt; B[&quot;10&quot;]
+  A --&gt; C[&quot;30&quot;]
+  B --&gt; D[&quot;5&quot;]
+  B --&gt; E[&quot;15&quot;]
+  C --&gt; F[&quot;25&quot;]
+  C --&gt; G[&quot;35&quot;]
+</pre>
+<p>查找 25：25 &gt; 20 → 右到 30；25 &lt; 30 → 左到 25；命中。最多比较树高次数。</p>
+<h3 id="52-插入流程">5.2 插入流程</h3>
+<ol>
+<li>按 BST 规则插入到叶子位置；</li>
+<li>从插入点向上回溯，更新每个节点的高度；</li>
+<li>找到第一个 <code>|BF| = 2</code> 的失衡节点 X；</li>
+<li>判断插入发生在 X 的哪一侧：<ul>
+<li>左孩子的左子树：LL，右旋；</li>
+<li>右孩子的右子树：RR，左旋；</li>
+<li>左孩子的右子树：LR，先左旋再右旋；</li>
+<li>右孩子的左子树：RL，先右旋再左旋。</li>
+</ul>
+</li>
+</ol>
+<div class="callout tip">
+<p><strong>旋转记忆法</strong>：看插入路径最后两步——同向是单旋（LL 右旋、RR 左旋），异向是双旋（LR 先左后右、RL 先右后左）。旋转只改指针，不改节点值。</p>
+</div>
+
+<h4 id="LL-型右旋">LL 型：右旋</h4>
+<p>依次插入 30、20、40、10 后，30 的 BF 变为 +2。</p>
+<p>失衡时：</p>
+<pre class="mermaid">graph TD
+  A[&quot;30 BF=+2&quot;] --&gt; B[&quot;20 BF=+1&quot;]
+  A --&gt; C[&quot;40&quot;]
+  B --&gt; D[&quot;10 BF=0&quot;]
+  classDef path fill:#ffedd5,stroke:#f97316,color:#7c2d12
+  classDef bad fill:#fee2e2,stroke:#dc2626,color:#991b1b,stroke-width:2px
+  class A bad
+  class B path
+</pre>
+<p>对 30 右旋，20 成为新根：</p>
+<pre class="mermaid">graph TD
+  B[&quot;20 新根&quot;] --&gt; D[&quot;10&quot;]
+  B --&gt; A[&quot;30&quot;]
+  A --&gt; C[&quot;40&quot;]
+  classDef good fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+  class B good
+</pre>
+<h4 id="RR-型左旋">RR 型：左旋</h4>
+<p>依次插入 10、5、30、40 后，10 的 BF 变为 -2。</p>
+<p>失衡时：</p>
+<pre class="mermaid">graph TD
+  A[&quot;10 BF=-2&quot;] --&gt; B[&quot;5&quot;]
+  A --&gt; C[&quot;30 BF=-1&quot;]
+  C --&gt; D[&quot;40&quot;]
+  classDef path fill:#ffedd5,stroke:#f97316,color:#7c2d12
+  classDef bad fill:#fee2e2,stroke:#dc2626,color:#991b1b,stroke-width:2px
+  class A bad
+  class C path
+</pre>
+<p>对 10 左旋，30 成为新根：</p>
+<pre class="mermaid">graph TD
+  C[&quot;30 新根&quot;] --&gt; A[&quot;10&quot;]
+  C --&gt; D[&quot;40&quot;]
+  A --&gt; B[&quot;5&quot;]
+  classDef good fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+  class C good
+</pre>
+<h4 id="LR-型先左旋再右旋">LR 型：先左旋再右旋</h4>
+<p>依次插入 30、10、40、20 后，30 的 BF 为 +2，左孩子 10 的 BF 为 -1。</p>
+<p>失衡时：</p>
+<pre class="mermaid">graph TD
+  A[&quot;30 BF=+2&quot;] --&gt; B[&quot;10 BF=-1&quot;]
+  A --&gt; C[&quot;40&quot;]
+  B --&gt; D[&quot;5&quot;]
+  B --&gt; E[&quot;20&quot;]
+  classDef path fill:#ffedd5,stroke:#f97316,color:#7c2d12
+  classDef bad fill:#fee2e2,stroke:#dc2626,color:#991b1b,stroke-width:2px
+  class A bad
+  class B path
+</pre>
+<p>先对 10 左旋：</p>
+<pre class="mermaid">graph TD
+  A[&quot;30&quot;] --&gt; E[&quot;20&quot;]
+  A --&gt; C[&quot;40&quot;]
+  E --&gt; B[&quot;10&quot;]
+  B --&gt; D[&quot;5&quot;]
+</pre>
+<p>再对 30 右旋，20 成为新根：</p>
+<pre class="mermaid">graph TD
+  E[&quot;20 新根&quot;] --&gt; B[&quot;10&quot;]
+  E --&gt; A[&quot;30&quot;]
+  B --&gt; D[&quot;5&quot;]
+  A --&gt; C[&quot;40&quot;]
+  classDef good fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+  class E good
+</pre>
+<h4 id="RL-型先右旋再左旋">RL 型：先右旋再左旋</h4>
+<p>依次插入 10、5、30、20 后，10 的 BF 为 -2，右孩子 30 的 BF 为 +1。</p>
+<p>失衡时：</p>
+<pre class="mermaid">graph TD
+  A[&quot;10 BF=-2&quot;] --&gt; B[&quot;5&quot;]
+  A --&gt; C[&quot;30 BF=+1&quot;]
+  C --&gt; D[&quot;20&quot;]
+  C --&gt; E[&quot;40&quot;]
+  classDef path fill:#ffedd5,stroke:#f97316,color:#7c2d12
+  classDef bad fill:#fee2e2,stroke:#dc2626,color:#991b1b,stroke-width:2px
+  class A bad
+  class C path
+</pre>
+<p>先对 30 右旋：</p>
+<pre class="mermaid">graph TD
+  A[&quot;10&quot;] --&gt; B[&quot;5&quot;]
+  A --&gt; D[&quot;20&quot;]
+  D --&gt; C[&quot;30&quot;]
+  C --&gt; E[&quot;40&quot;]
+</pre>
+<p>再对 10 左旋，20 成为新根：</p>
+<pre class="mermaid">graph TD
+  D[&quot;20 新根&quot;] --&gt; A[&quot;10&quot;]
+  D --&gt; C[&quot;30&quot;]
+  A --&gt; B[&quot;5&quot;]
+  C --&gt; E[&quot;40&quot;]
+  classDef good fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+  class D good
+</pre>
+<h3 id="53-删除">5.3 删除</h3>
+<p>删除节点后，从删除位置向上更新高度。若某节点失衡：</p>
+<ul>
+<li>孩子 BF 为 0：单旋即可；</li>
+<li>孩子与当前节点同号：单旋；</li>
+<li>孩子与当前节点异号：双旋。</li>
+</ul>
+<p>删除可能导致旋转一路传播到根，最坏旋转 <code>O(log n)</code> 次，总复杂度仍是 <code>O(log n)</code>。</p>
+<h3 id="54-Java-代码模板">5.4 Java 代码模板</h3>
+<pre class="code" data-lang="java"><code>class AVLNode {
+    int val, height = 1;
+    AVLNode left, right;
+    AVLNode(int val) { this.val = val; }
+}
+
+class AVLTree {
+    int h(AVLNode n) { return n == null ? 0 : n.height; }
+    int bf(AVLNode n) { return n == null ? 0 : h(n.left) - h(n.right); }
+    void update(AVLNode n) { n.height = 1 + Math.max(h(n.left), h(n.right)); }
+
+    AVLNode rotateRight(AVLNode y) {
+        AVLNode x = y.left;
+        AVLNode t = x.right;
+        x.right = y;
+        y.left = t;
+        update(y); update(x);
+        return x;
+    }
+
+    AVLNode rotateLeft(AVLNode x) {
+        AVLNode y = x.right;
+        AVLNode t = y.left;
+        y.left = x;
+        x.right = t;
+        update(x); update(y);
+        return y;
+    }
+
+    AVLNode insert(AVLNode node, int val) {
+        if (node == null) return new AVLNode(val);
+        if (val &lt; node.val) node.left = insert(node.left, val);
+        else if (val &gt; node.val) node.right = insert(node.right, val);
+        else return node; // 不重复插入
+        update(node);
+        int b = bf(node);
+        if (b &gt; 1 &amp;&amp; val &lt; node.left.val) return rotateRight(node);       // LL
+        if (b &lt; -1 &amp;&amp; val &gt; node.right.val) return rotateLeft(node);      // RR
+        if (b &gt; 1 &amp;&amp; val &gt; node.left.val) {                               // LR
+            node.left = rotateLeft(node.left);
+            return rotateRight(node);
+        }
+        if (b &lt; -1 &amp;&amp; val &lt; node.right.val) {                             // RL
+            node.right = rotateRight(node.right);
+            return rotateLeft(node);
+        }
+        return node;
+    }
+
+    boolean search(AVLNode node, int target) {
+        while (node != null) {
+            if (target == node.val) return true;
+            node = target &lt; node.val ? node.left : node.right;
+        }
+        return false;
+    }
+}
+</code></pre>
+<p>AVL 的查找、插入、删除都为 <code>O(log n)</code>，代价是插入/删除时可能需要多次旋转，维护成本比红黑树高。</p>
+<h2 id="六红黑树Red-Black-Tree">六、红黑树（Red-Black Tree）</h2>
+<p>红黑树也是自平衡二叉搜索树，但平衡条件不像 AVL 那么严格，用颜色约束保证“最长路径不超过最短路径的 2 倍”。</p>
+<p>五条性质：</p>
+<ol>
+<li>每个节点是红色或黑色；</li>
+<li>根节点是黑色；</li>
+<li>叶子节点（NIL 空节点）是黑色；</li>
+<li>红色节点的两个子节点必须是黑色（不能红红相连）；</li>
+<li>从任一节点到其所有叶子的路径上，黑色节点数量相同（黑高相同）。</li>
+</ol>
+<div class="callout warning">
+<p><strong>颜色不是排序依据</strong>：节点值仍按 BST 排列，颜色只用来控制树高。判断红黑树是否合法看五条性质，而不是看颜色顺序。</p>
+</div>
+
+<pre class="mermaid">graph TD
+  A[&quot;8 黑&quot;] --&gt; B[&quot;4 红&quot;]
+  A --&gt; C[&quot;12 红&quot;]
+  B --&gt; D[&quot;2 黑&quot;]
+  B --&gt; E[&quot;6 黑&quot;]
+  C --&gt; F[&quot;10 黑&quot;]
+  C --&gt; G[&quot;14 黑&quot;]
+  classDef rbBlack fill:#1f2937,stroke:#111827,color:#ffffff
+  classDef rbRed fill:#dc2626,stroke:#991b1b,color:#ffffff
+  class A rbBlack
+  class B rbRed
+  class C rbRed
+  class D rbBlack
+  class E rbBlack
+  class F rbBlack
+  class G rbBlack
+</pre>
+<ul>
+<li>查找、插入、删除均为 <code>O(log n)</code>；</li>
+<li>高度上界约为 <code>2log₂(n+1)</code>，比 AVL 略高，但更新时旋转次数更少；</li>
+<li>典型用途：Java <code>TreeMap</code>/<code>TreeSet</code>、C++ <code>std::map</code>/<code>std::set</code>、Linux 内核的 <code>rbtree</code>。</li>
+</ul>
+<h3 id="61-查找">6.1 查找</h3>
+<p>红黑树的查找与普通 BST 完全相同，颜色不参与比较：</p>
+<ol>
+<li>目标等于当前节点，命中；</li>
+<li>目标更小，走左子树；</li>
+<li>目标更大，走右子树。</li>
+</ol>
+<p>树高是 <code>O(log n)</code>，所以查找 <code>O(log n)</code>。</p>
+<h3 id="62-插入后的修复">6.2 插入后的修复</h3>
+<p>新插入的节点先染成红色（不破坏黑高，只可能破坏“红红不相连”），然后分情况处理：</p>
+<p><strong>情况 0：插入的是根</strong>——直接染黑。</p>
+<p><strong>情况 1：父节点是黑色</strong>——无需处理。</p>
+<p><strong>情况 2：父红、叔红</strong>——父和叔染黑，祖父染红；把祖父当作新的“当前节点”继续向上检查。如果祖父是根，最后再染黑。</p>
+<p>修复前：</p>
+<pre class="mermaid">graph TD
+  G[&quot;G 黑&quot;] --&gt; P[&quot;P 红&quot;]
+  G --&gt; U[&quot;U 红&quot;]
+  P --&gt; X[&quot;X 红（新插入）&quot;]
+  classDef rbBlack fill:#1f2937,stroke:#111827,color:#ffffff
+  classDef rbRed fill:#dc2626,stroke:#991b1b,color:#ffffff
+  class G rbBlack
+  class P rbRed
+  class U rbRed
+  class X rbRed
+</pre>
+<p>修复后（G 可能继续向上传递）：</p>
+<pre class="mermaid">graph TD
+  G2[&quot;G 红（继续向上检查）&quot;] --&gt; P2[&quot;P 黑&quot;]
+  G2 --&gt; U2[&quot;U 黑&quot;]
+  P2 --&gt; X2[&quot;X 红&quot;]
+  classDef rbBlack fill:#1f2937,stroke:#111827,color:#ffffff
+  classDef rbRed fill:#dc2626,stroke:#991b1b,color:#ffffff
+  class G2 rbRed
+  class P2 rbBlack
+  class U2 rbBlack
+  class X2 rbRed
+</pre>
+<p><strong>情况 3：父红、叔黑，且是 LL 型</strong>——父在祖父左边，当前节点在父左边。对祖父右旋，父染黑、祖父染红。</p>
+<pre class="mermaid">graph TD
+  G[&quot;G 黑&quot;] --&gt; P[&quot;P 红&quot;]
+  G --&gt; U[&quot;U 黑&quot;]
+  P --&gt; X[&quot;X 红（新）&quot;]
+  classDef rbBlack fill:#1f2937,stroke:#111827,color:#ffffff
+  classDef rbRed fill:#dc2626,stroke:#991b1b,color:#ffffff
+  class G rbBlack
+  class P rbRed
+  class U rbBlack
+  class X rbRed
+</pre>
+<p>右旋并变色后：</p>
+<pre class="mermaid">graph TD
+  P2[&quot;P 黑（新子树根）&quot;] --&gt; X2[&quot;X 红&quot;]
+  P2 --&gt; G2[&quot;G 红&quot;]
+  G2 --&gt; U2[&quot;U 黑&quot;]
+  classDef rbBlack fill:#1f2937,stroke:#111827,color:#ffffff
+  classDef rbRed fill:#dc2626,stroke:#991b1b,color:#ffffff
+  class P2 rbBlack
+  class X2 rbRed
+  class G2 rbRed
+  class U2 rbBlack
+</pre>
+<p><strong>情况 4：父红、叔黑，且是 LR 型</strong>——父在祖父左边，当前节点在父右边。先对父左旋，变成 LL 型，再按情况 3 处理。</p>
+<pre class="mermaid">graph TD
+  G[&quot;G 黑&quot;] --&gt; P[&quot;P 红&quot;]
+  G --&gt; U[&quot;U 黑&quot;]
+  P --&gt; X[&quot;X 红（新，在 P 右边）&quot;]
+  classDef rbBlack fill:#1f2937,stroke:#111827,color:#ffffff
+  classDef rbRed fill:#dc2626,stroke:#991b1b,color:#ffffff
+  class G rbBlack
+  class P rbRed
+  class U rbBlack
+  class X rbRed
+</pre>
+<p>先左旋 P：</p>
+<pre class="mermaid">graph TD
+  G[&quot;G 黑&quot;] --&gt; X[&quot;X 红&quot;]
+  G --&gt; U[&quot;U 黑&quot;]
+  X --&gt; P[&quot;P 红&quot;]
+  classDef rbBlack fill:#1f2937,stroke:#111827,color:#ffffff
+  classDef rbRed fill:#dc2626,stroke:#991b1b,color:#ffffff
+  class G rbBlack
+  class X rbRed
+  class U rbBlack
+  class P rbRed
+</pre>
+<p>再右旋 G，X 成为子树根，X 染黑、G 染红。</p>
+<p><strong>对称情况</strong>：父在祖父右边、叔黑时，RR 型直接左旋祖父；RL 型先右旋父，再左旋祖父。颜色处理与上面镜像相同。</p>
+<p>插入修复过程中，旋转最多 2 次，染色可能一路向上到根，总复杂度 <code>O(log n)</code>。</p>
+<h3 id="63-删除概述">6.3 删除概述</h3>
+<p>删除比插入复杂，核心是“删掉一个黑节点会让某条路径黑高少 1”，需要向兄弟借黑色或通过旋转补齐：</p>
+<ul>
+<li>删除红色节点：直接删，不影响黑高；</li>
+<li>删除黑色节点：<ul>
+<li>兄弟为红：先旋转，把兄弟变黑、父变红，转化为兄弟为黑的情况；</li>
+<li>兄弟为黑、两个侄子都黑：兄弟染红，问题上移到父节点；</li>
+<li>兄弟为黑、近侄子红：先旋转侄子，转成远侄子红；</li>
+<li>兄弟为黑、远侄子红：旋转父节点，兄弟继承父色，父和远侄子染黑，结束。</li>
+</ul>
+</li>
+</ul>
+<p>删除修复最多 <code>O(log n)</code> 次染色，旋转不超过 3 次。实际工程中通常直接使用标准库的红黑树实现，不建议手写完整删除。</p>
+<h3 id="64-插入修复伪代码">6.4 插入修复伪代码</h3>
+<pre class="code" data-lang="java"><code>void insertFixup(Node x) {
+    while (x.parent != null &amp;&amp; isRed(x.parent)) {
+        Node p = x.parent, g = p.parent;
+        Node u = (p == g.left) ? g.right : g.left;
+        if (isRed(u)) {                 // 情况 2：叔红
+            p.color = BLACK;
+            u.color = BLACK;
+            g.color = RED;
+            x = g;
+        } else {
+            if (p == g.left) {
+                if (x == p.right) {     // 情况 4：LR
+                    x = p;
+                    rotateLeft(x);
+                    p = x.parent;
+                }
+                p.color = BLACK;        // 情况 3：LL
+                g.color = RED;
+                rotateRight(g);
+            } else {
+                if (x == p.left) {      // 情况 4 镜像：RL
+                    x = p;
+                    rotateRight(x);
+                    p = x.parent;
+                }
+                p.color = BLACK;        // 情况 3 镜像：RR
+                g.color = RED;
+                rotateLeft(g);
+            }
+        }
+    }
+    root.color = BLACK;
+}
+</code></pre>
+<h2 id="七堆Heap">七、堆（Heap）</h2>
+<p>堆是“完全二叉树 + 堆序性质”：</p>
+<ul>
+<li>小根堆（最小堆）：每个父节点 ≤ 子节点，根是最小值；</li>
+<li>大根堆（最大堆）：每个父节点 ≥ 子节点，根是最大值。</li>
+</ul>
+<h3 id="71-小根堆与大根堆">7.1 小根堆与大根堆</h3>
+<p>同一组数据 <code>[1, 3, 5, 7, 9, 8]</code> 的小根堆：</p>
+<pre class="mermaid">graph TD
+  A[&quot;1&quot;] --&gt; B[&quot;3&quot;]
+  A --&gt; C[&quot;5&quot;]
+  B --&gt; D[&quot;7&quot;]
+  B --&gt; E[&quot;9&quot;]
+  C --&gt; F[&quot;8&quot;]
+</pre>
+<p>大根堆示例 <code>[9, 7, 8, 3, 5, 2]</code>：</p>
+<pre class="mermaid">graph TD
+  A[&quot;9&quot;] --&gt; B[&quot;7&quot;]
+  A --&gt; C[&quot;8&quot;]
+  B --&gt; D[&quot;3&quot;]
+  B --&gt; E[&quot;5&quot;]
+  C --&gt; F[&quot;2&quot;]
+</pre>
+<p>数组存储（下标从 0 开始）：</p>
+<ul>
+<li>节点 <code>i</code> 的左孩子：<code>2i + 1</code>；</li>
+<li>右孩子：<code>2i + 2</code>；</li>
+<li>父节点：<code>⌊(i - 1) / 2⌋</code>。</li>
+</ul>
+<p>堆只保证父子大小关系，<strong>不保证全局有序</strong>，所以任意查找一个元素仍是 <code>O(n)</code>；能 <code>O(1)</code> 拿到的是堆顶。</p>
+<div class="callout tip">
+<p><strong>别把堆当有序结构</strong>：堆只能 <code>O(1)</code> 取顶，查找任意元素仍是 <code>O(n)</code>。需要有序遍历请用 BST 或先排序。</p>
+</div>
+
+<h3 id="72-插入上浮">7.2 插入（上浮）</h3>
+<p>以最小堆 <code>[1, 3, 5, 7, 9, 8]</code> 插入 2 为例：</p>
+<ol>
+<li>先放到数组末尾：<code>[1, 3, 5, 7, 9, 8, 2]</code>；</li>
+<li>2 的父节点下标 <code>(6-1)/2 = 2</code>，值为 5，2 &lt; 5，交换；</li>
+<li>2 到下标 2 后，父节点是 1，2 &gt; 1，停止。</li>
+</ol>
+<p>插入前：</p>
+<pre class="mermaid">graph TD
+  A[&quot;1&quot;] --&gt; B[&quot;3&quot;]
+  A --&gt; C[&quot;5&quot;]
+  B --&gt; D[&quot;7&quot;]
+  B --&gt; E[&quot;9&quot;]
+  C --&gt; F[&quot;8&quot;]
+</pre>
+<p>插入 2 后（2 先挂在 5 下面，再上浮到 5 的位置）：</p>
+<pre class="mermaid">graph TD
+  A[&quot;1&quot;] --&gt; B[&quot;3&quot;]
+  A --&gt; C[&quot;2&quot;]
+  B --&gt; D[&quot;7&quot;]
+  B --&gt; E[&quot;9&quot;]
+  C --&gt; F[&quot;8&quot;]
+  C --&gt; G[&quot;5&quot;]
+</pre>
+<p>每次上浮最多走树高，时间复杂度 <code>O(log n)</code>。</p>
+<h3 id="73-删除堆顶下沉">7.3 删除堆顶（下沉）</h3>
+<p>最小堆删除堆顶：</p>
+<ol>
+<li>取出根 <code>1</code>；</li>
+<li>把最后一个元素 <code>8</code> 放到根；</li>
+<li>8 与两个孩子 3、5 中较小的 3 交换；</li>
+<li>8 继续与孩子比较，若比孩子大则继续下沉，直到叶子或满足堆序。</li>
+</ol>
+<p>删除前：</p>
+<pre class="mermaid">graph TD
+  A[&quot;1&quot;] --&gt; B[&quot;3&quot;]
+  A --&gt; C[&quot;5&quot;]
+  B --&gt; D[&quot;7&quot;]
+  B --&gt; E[&quot;9&quot;]
+  C --&gt; F[&quot;8&quot;]
+</pre>
+<p>把末尾 8 换到根：</p>
+<pre class="mermaid">graph TD
+  A[&quot;8&quot;] --&gt; B[&quot;3&quot;]
+  A --&gt; C[&quot;5&quot;]
+  B --&gt; D[&quot;7&quot;]
+  B --&gt; E[&quot;9&quot;]
+</pre>
+<p>8 与较小的孩子 3 交换后：</p>
+<pre class="mermaid">graph TD
+  A[&quot;3&quot;] --&gt; B[&quot;8&quot;]
+  A --&gt; C[&quot;5&quot;]
+  B --&gt; D[&quot;7&quot;]
+  B --&gt; E[&quot;9&quot;]
+</pre>
+<p>8 再与 7、9 中较小的 7 交换，最终：</p>
+<pre class="mermaid">graph TD
+  A[&quot;3&quot;] --&gt; B[&quot;7&quot;]
+  A --&gt; C[&quot;5&quot;]
+  B --&gt; D[&quot;8&quot;]
+  B --&gt; E[&quot;9&quot;]
+</pre>
+<p>删除堆顶也是 <code>O(log n)</code>。</p>
+<h3 id="74-建堆">7.4 建堆</h3>
+<p>把一个无序数组调整成堆，从最后一个非叶节点 <code>n/2 - 1</code> 开始，依次向前对每个节点下沉。每个节点下沉高度不超过 <code>log n</code>，但自底向上建堆的总复杂度是 <code>O(n)</code>，不是 <code>O(n log n)</code>。</p>
+<p>例如 <code>[9, 7, 8, 3, 5, 2]</code> 建小根堆：</p>
+<ul>
+<li>从下标 2（值 8）开始，与孩子 2 交换；</li>
+<li>下标 1（值 7）已满足；</li>
+<li>下标 0（值 9）与较小的孩子 2 交换，再继续下沉。</li>
+</ul>
+<h3 id="75-Java-代码模板">7.5 Java 代码模板</h3>
+<pre class="code" data-lang="java"><code>class MinHeap {
+    private int[] a = new int[64];
+    private int size = 0;
+
+    void insert(int x) {
+        a[size] = x;
+        siftUp(size);
+        size++;
+    }
+
+    int peek() { return a[0]; }
+
+    int extractMin() {
+        int min = a[0];
+        a[0] = a[--size];
+        siftDown(0);
+        return min;
+    }
+
+    void siftUp(int i) {
+        while (i &gt; 0) {
+            int p = (i - 1) / 2;
+            if (a[p] &lt;= a[i]) break;
+            swap(p, i);
+            i = p;
+        }
+    }
+
+    void siftDown(int i) {
+        while (true) {
+            int l = i * 2 + 1, r = l + 1, small = i;
+            if (l &lt; size &amp;&amp; a[l] &lt; a[small]) small = l;
+            if (r &lt; size &amp;&amp; a[r] &lt; a[small]) small = r;
+            if (small == i) break;
+            swap(i, small);
+            i = small;
+        }
+    }
+
+    void swap(int i, int j) {
+        int t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+}
+</code></pre>
+<p>大根堆只需把比较符反过来。Java 的 <code>PriorityQueue</code> 默认是小根堆，大根堆可以传 <code>Comparator.reverseOrder()</code>。</p>
+<h3 id="76-堆的应用">7.6 堆的应用</h3>
+<ul>
+<li>优先队列、任务调度；</li>
+<li>Top K：维护大小为 K 的堆；</li>
+<li>堆排序：建堆 + 反复取堆顶，时间 <code>O(n log n)</code>，空间 <code>O(1)</code>；</li>
+<li>多路归并：合并 K 个有序链表/文件；</li>
+<li>Dijkstra、Prim 等图算法中的优先队列。</li>
+</ul>
+<h2 id="八其他二叉树类型">八、其他二叉树类型</h2>
+<h3 id="81-线索二叉树Threaded-Binary-Tree">8.1 线索二叉树（Threaded Binary Tree）</h3>
+<p>普通二叉树有大量空指针：<code>n</code> 个节点有 <code>n+1</code> 个空指针。线索二叉树利用这些空指针指向遍历顺序中的前驱或后继：</p>
+<ul>
+<li>左指针为空时，指向中序前驱；</li>
+<li>右指针为空时，指向中序后继；</li>
+<li>节点增加 <code>ltag</code>/<code>rtag</code> 标记，区分“孩子指针”和“线索”。</li>
+</ul>
+<pre class="mermaid">graph TD
+  A[&quot;A&quot;] --&gt; B[&quot;B&quot;]
+  A --&gt; C[&quot;C&quot;]
+  B --&gt; D[&quot;D&quot;]
+  B --&gt; E[&quot;E&quot;]
+  D -.-&gt;|后继 C| C
+  E -.-&gt;|后继 A| A
+</pre>
+<p>中序序列为 D, B, E, A, C。线索化后，不需要递归栈也能 <code>O(1)</code> 找到中序后继，适合频繁中序遍历、内存受限的场景。</p>
+<h3 id="82-哈夫曼树Huffman-Tree">8.2 哈夫曼树（Huffman Tree）</h3>
+<p>哈夫曼树是带权路径长度（WPL）最小的二叉树，常用于哈夫曼编码、压缩。</p>
+<p>构造步骤：</p>
+<ol>
+<li>每个权值建一个叶子，放入优先队列（小根堆）；</li>
+<li>每次取出两个最小权值，合并成新节点，权值为两者之和；</li>
+<li>新节点放回队列，重复直到只剩一个根。</li>
+</ol>
+<p>以权值 5、7、10、15、20、45 为例：</p>
+<pre class="mermaid">graph TD
+  R[&quot;102&quot;] --&gt; A[&quot;45&quot;]
+  R --&gt; B[&quot;57&quot;]
+  B --&gt; C[&quot;22&quot;]
+  B --&gt; D[&quot;35&quot;]
+  C --&gt; E[&quot;10&quot;]
+  C --&gt; F[&quot;12&quot;]
+  F --&gt; G[&quot;5&quot;]
+  F --&gt; H[&quot;7&quot;]
+  D --&gt; I[&quot;15&quot;]
+  D --&gt; J[&quot;20&quot;]
+</pre>
+<p>WPL = 5×4 + 7×4 + 10×3 + 15×2 + 20×2 + 45×1 = 193。</p>
+<p>编码规则：左分支记 0、右分支记 1，从根到叶子路径即编码。权值大的叶子离根更近，整体编码长度更短；所有编码互为前缀，不会产生歧义，因此是前缀码。</p>
+<h3 id="83-其他自平衡-BST">8.3 其他自平衡 BST</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>核心思想</th>
+  <th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Treap</td>
+  <td>BST + 随机优先级，同时满足堆序</td>
+  <td>实现简单，期望 <code>O(log n)</code>，依赖随机数</td>
+</tr>
+<tr>
+  <td>Splay 树</td>
+  <td>每次访问后把节点旋转到根</td>
+  <td>适合局部性强的访问，单次可能 <code>O(n)</code>，摊还 <code>O(log n)</code></td>
+</tr>
+<tr>
+  <td>替罪羊树</td>
+  <td>发现某子树过于不平衡就整体重建</td>
+  <td>不靠旋转，均摊 <code>O(log n)</code>，实现较直观</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="九对比表">九、对比表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>核心约束</th>
+  <th>是否有序</th>
+  <th>典型复杂度</th>
+  <th>常见用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>普通二叉树</td>
+  <td>每节点最多两个孩子</td>
+  <td>否</td>
+  <td>取决于形状</td>
+  <td>表达式树、一般树结构</td>
+</tr>
+<tr>
+  <td>满二叉树 full</td>
+  <td>每个节点 0 或 2 个孩子</td>
+  <td>否</td>
+  <td>取决于高度</td>
+  <td>结构分析、递归问题</td>
+</tr>
+<tr>
+  <td>完美二叉树 perfect</td>
+  <td>所有层都满</td>
+  <td>否</td>
+  <td>高度 <code>log n</code></td>
+  <td>理论分析、满树性质</td>
+</tr>
+<tr>
+  <td>完全二叉树 complete</td>
+  <td>除最后一层外全满，最后一层靠左</td>
+  <td>否</td>
+  <td>高度 <code>log n</code></td>
+  <td>堆、数组存储</td>
+</tr>
+<tr>
+  <td>斜树</td>
+  <td>每个节点只有一个孩子</td>
+  <td>否</td>
+  <td>最坏 <code>O(n)</code></td>
+  <td>反例、退化分析</td>
+</tr>
+<tr>
+  <td>BST</td>
+  <td>左小右大</td>
+  <td>中序有序</td>
+  <td>平均 <code>O(log n)</code>，最坏 <code>O(n)</code></td>
+  <td>查找、有序集合</td>
+</tr>
+<tr>
+  <td>AVL 树</td>
+  <td>BST + 高度差 ≤ 1</td>
+  <td>中序有序</td>
+  <td><code>O(log n)</code></td>
+  <td>高频查询、有序索引</td>
+</tr>
+<tr>
+  <td>红黑树</td>
+  <td>BST + 颜色约束</td>
+  <td>中序有序</td>
+  <td><code>O(log n)</code></td>
+  <td>TreeMap、内核、数据库索引</td>
+</tr>
+<tr>
+  <td>堆</td>
+  <td>完全二叉树 + 父子堆序</td>
+  <td>仅局部有序</td>
+  <td>插入/删除 <code>O(log n)</code></td>
+  <td>优先队列、Top K、堆排序</td>
+</tr>
+<tr>
+  <td>线索二叉树</td>
+  <td>空指针改指前驱/后继</td>
+  <td>取决于遍历方式</td>
+  <td>中序后继 <code>O(1)</code></td>
+  <td>无栈遍历、内存受限</td>
+</tr>
+<tr>
+  <td>哈夫曼树</td>
+  <td>WPL 最小</td>
+  <td>否</td>
+  <td>构造 <code>O(n log n)</code></td>
+  <td>前缀编码、压缩</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="十最容易混淆的几个点">十、最容易混淆的几个点</h2>
+<ol>
+<li><strong>满二叉树 ≠ 完全二叉树</strong>：满二叉树看“每个节点是否有 0 或 2 个孩子”；完全二叉树看“层序排列是否左边连续、没有空洞”。</li>
+<li><strong>满二叉树 ≠ 完美二叉树</strong>：中文“满二叉树”常指完美二叉树；英文 full 才是 0/2 定义。答题时先写清楚定义。</li>
+<li><strong>平衡二叉树不一定是 BST</strong>：平衡只约束高度；AVL、红黑树是“平衡 + BST”。反过来，普通 BST 不保证平衡。</li>
+<li><strong>堆不是 BST</strong>：堆只要求父节点和子节点的大小关系，兄弟节点之间、左右子树之间没有全局顺序；BST 才要求整个左子树小于根、右子树大于根。</li>
+<li><strong>完全二叉树不一定满</strong>：完全二叉树允许最后一层不满，只是必须靠左连续。</li>
+<li><strong>红黑树不是“按颜色排序”</strong>：节点值仍按 BST 规则排列，颜色只用于维持近似平衡。</li>
+<li><strong>AVL 旋转不是“交换节点值”</strong>：旋转改的是指针结构，节点值不变；只有删除两个孩子的节点时才会用后继替换值。</li>
+</ol>
+<h2 id="十一遍历与类型的关系">十一、遍历与类型的关系</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>遍历</th>
+  <th>顺序</th>
+  <th>与类型的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>前序</td>
+  <td>根 → 左 → 右</td>
+  <td>复制树、序列化、表达式前缀</td>
+</tr>
+<tr>
+  <td>中序</td>
+  <td>左 → 根 → 右</td>
+  <td>BST 中序严格递增；线索二叉树按中序建立线索</td>
+</tr>
+<tr>
+  <td>后序</td>
+  <td>左 → 右 → 根</td>
+  <td>释放树、计算子树结果、表达式后缀</td>
+</tr>
+<tr>
+  <td>层序</td>
+  <td>按层从左到右</td>
+  <td>完全二叉树/堆的数组顺序就是层序</td>
+</tr>
+</tbody>
+</table></div>
+<p>一个常考结论：<strong>BST 的中序遍历有序</strong>，但“中序遍历有序”并不能反推出它是平衡的；斜的 BST 中序同样有序。</p>
+<h2 id="十二知识点全景扩展">十二、知识点全景（扩展）</h2>
+<p>这一节不展开讲，只把二叉树相关的高频知识面铺开，方便按图索骥；后面的面试题索引会指回这些知识点。</p>
+<ul>
+<li><strong>遍历体系</strong>：前序/中序/后序的递归与显式栈写法、统一迭代模板、Morris 遍历（O(1) 空间）、层序 BFS、锯齿层序、右视图、边界遍历、垂序遍历。</li>
+<li><strong>树属性与判定</strong>：最大/最小深度、节点数与叶子数、直径、最大宽度、平衡二叉树判定、完全二叉树判定、对称/镜像、翻转、子树判断、单值二叉树。</li>
+<li><strong>路径与树形 DP</strong>：路径总和 I/II/III、最大路径和、打家劫舍 III、监控二叉树、树形 DP 的“返回给父节点什么”和“全局答案怎么更新”。</li>
+<li><strong>构造与序列化</strong>：前序+中序、中序+后序、前序+后序构造、有序数组转 BST、BST 前序构造、序列化/反序列化（前序、层序、空节点标记）。</li>
+<li><strong>BST 专题</strong>：验证 BST（上下界/中序）、查找、插入、删除（后继替换）、第 k 小/第 k 大、范围和、BST 迭代器、BST 最近公共祖先。</li>
+<li><strong>平衡树专题</strong>：AVL 的 BF 与四种旋转、红黑树五条性质与插入修复、Treap/Splay/替罪羊树、AVL 与红黑树取舍、B/B+ 树对比、为什么数据库索引不用普通二叉树。</li>
+<li><strong>堆与完全二叉树</strong>：建堆、上浮/下沉、Top K、数据流中位数、堆排序、完全二叉树节点数、数组下标父子关系。</li>
+<li><strong>树形数据结构扩展</strong>：线索二叉树、哈夫曼树、线段树、树状数组、Trie（多叉）、并查集（不是二叉树但常与树题一起考）。</li>
+</ul>
+<h2 id="十三面试速记">十三、面试速记</h2>
+<ul>
+<li>问“满二叉树”：先确认是 full（0/2）还是 perfect（每层满），再给节点数公式。</li>
+<li>问“完全二叉树”：回答“除最后一层外全满，最后一层靠左连续”，并补充数组下标关系。</li>
+<li>问“平衡二叉树”：回答高度差约束，AVL 是 ≤1，红黑树是颜色约束下的近似平衡。</li>
+<li>问“BST 最坏情况”：有序插入退化成斜树，操作变 <code>O(n)</code>，所以工程上用 AVL/红黑树。</li>
+<li>问“AVL 插入”：插入叶子 → 更新高度 → 找第一个失衡点 → LL/RR 单旋、LR/RL 双旋。</li>
+<li>问“红黑树插入”：新节点染红，父黑结束；叔红染色上移；叔黑按 LL/RR 单旋或 LR/RL 双旋。</li>
+<li>问“堆”：完全二叉树 + 堆序，数组存储，取顶 <code>O(1)</code>、插入删除 <code>O(log n)</code>、建堆 <code>O(n)</code>。</li>
+<li>问“哈夫曼树”：每次合并两个最小权值，WPL 最小，编码是前缀码。</li>
+</ul>
+<div class="inline-hint">准备面试？点右上角 <label class="link-label" for="kb-panel-index">面试索引</label>，40 道高频题已映射到知识点和章节。</div>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="#/doc/jg-cs-basics-data-structure-tree" target="_top">树结构详解（二叉树、AVL、B/B+ 树）</a></li>
+<li><a href="#/p/algorithm" target="_top">数据结构与算法专栏</a></li>
+<li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Binary_tree" target="_blank" rel="noopener">Binary tree</a>、<a href="https://en.wikipedia.org/wiki/Binary_search_tree" target="_blank" rel="noopener">Binary search tree</a>、<a href="https://en.wikipedia.org/wiki/AVL_tree" target="_blank" rel="noopener">AVL tree</a>、<a href="https://en.wikipedia.org/wiki/Red%E2%80%93black_tree" target="_blank" rel="noopener">Red–black tree</a></li>
+<li>《算法导论》第 12、13 章（二叉搜索树、红黑树）；《数据结构（C 语言版）》树与二叉树章节</li>
+</ul>
+
+</main>
+</body>
+</html>

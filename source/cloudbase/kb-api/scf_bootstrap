@@ -1,0 +1,4 @@
+#!/bin/sh
+# CloudBase HTTP Function 启动脚本：必须监听 9000 端口
+export PORT=9000
+exec /var/lang/node24/bin/node index.js
