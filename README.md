@@ -7,7 +7,7 @@
 
 本目录是静态前端：优先调用 CloudBase 后端 `/api`（地址见 `assets/api-config.js`），不可用时自动回退 `content.js`，阅读进度与评论转存浏览器本地。
 
-> 本目录是构建产物，由 `docs/yondata-kb/tools/build_site_dist.py --target github` 生成于 2026-12-08。
+> 本目录是构建产物，由 `docs/yondata-kb/tools/build_site_dist.py --target github` 生成于 2026-12-09。
 > **不要手改这里的文件**，下次构建会覆盖。
 
 ## 直接看
